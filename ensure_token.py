@@ -32,7 +32,7 @@ from pathlib import Path
 
 import requests
 import yaml
-from dotenv import load_dotenv, set_key
+from dotenv import dotenv_values, load_dotenv, set_key
 
 PROJECT_ROOT = Path(__file__).parent
 ENV_PATH = PROJECT_ROOT / ".env"
@@ -276,10 +276,32 @@ def run_groups_login_refresh() -> bool:
         return False
 
 
+RELOADABLE_ENV_KEYS = (
+    TOKEN_KEY,
+    EXPIRES_KEY,
+    "POST_TO_GROUPS",
+    "ALLOW_WALL_ONLY_FALLBACK",
+    "LI_AT",
+    "LINKEDIN_COOKIE",
+)
+
+
+def refresh_env_from_dotenv() -> None:
+    """Reload auth-related keys from .env into os.environ for long-running daemons."""
+    if not ENV_PATH.exists():
+        return
+    values = dotenv_values(ENV_PATH)
+    for key in RELOADABLE_ENV_KEYS:
+        val = values.get(key)
+        if val is not None and val != "":
+            os.environ[key] = val
+
+
 def run_preflight(
     no_refresh: bool = False,
     skip_groups: bool = False,
     allow_wall_only: bool = False,
+    reload_env: bool = False,
 ) -> int:
     """Execute preflight checks for both LinkedIn API token and Groups browser session.
 
@@ -289,6 +311,8 @@ def run_preflight(
       2 — LinkedIn Groups session invalid and wall-only fallback is not enabled.
     """
     load_dotenv(ENV_PATH, override=False)
+    if reload_env:
+        refresh_env_from_dotenv()
 
     # ------------------------------------------------------------------
     # 1. Verify LinkedIn OAuth API Token (Personal Wall)

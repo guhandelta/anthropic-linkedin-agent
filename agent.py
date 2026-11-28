@@ -2687,7 +2687,7 @@ def preflight_auth_or_notify(tg: TelegramReviewer | None = None, tracker_id: int
         import ensure_token
         if tg and tracker_id:
             tg.update_progress(tracker_id, "🔐 Checking LinkedIn API token & Groups session...")
-        rc = ensure_token.run_preflight(no_refresh=True, skip_groups=False)
+        rc = ensure_token.run_preflight(no_refresh=True, skip_groups=False, reload_env=True)
     except Exception as exc:
         print(f"⚠️ Preflight check raised an unexpected error: {exc}")
         return True

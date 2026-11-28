@@ -290,3 +290,45 @@ def test_agent_preflight_helper_and_unique_target_groups(monkeypatch):
     monkeypatch.setattr(et, "run_preflight", lambda **kw: 1)
     assert agent.preflight_auth_or_notify(_FakeTG(), 42) is False
     assert any("API token expired" in msg for _, msg in updates)
+
+    # Unexpected preflight error falls back safely without crashing the listener
+    def boom(**kw):
+        raise RuntimeError("unexpected glitch")
+
+    monkeypatch.setattr(et, "run_preflight", boom)
+    assert agent.preflight_auth_or_notify(_FakeTG(), 42) is True
+
+    # Verify reload_env=True and no_refresh=True are passed for long-running daemon safety
+    seen_kwargs = {}
+
+    def capture(**kw):
+        seen_kwargs.update(kw)
+        return 0
+
+    monkeypatch.setattr(et, "run_preflight", capture)
+    assert agent.preflight_auth_or_notify(_FakeTG(), 42) is True
+    assert seen_kwargs == {"no_refresh": True, "skip_groups": False, "reload_env": True}
+
+
+def test_reload_env_picks_up_refreshed_token_without_daemon_restart(tmp_path, monkeypatch):
+    env_file = tmp_path / ".env"
+    env_file.write_text("LINKEDIN_ACCESS_TOKEN=fresh-token-123\nPOST_TO_GROUPS=true\n")
+    monkeypatch.setattr(et, "ENV_PATH", env_file)
+    monkeypatch.setenv("LINKEDIN_ACCESS_TOKEN", "stale-expired-token")
+    monkeypatch.setenv("POST_TO_GROUPS", "false")
+
+    seen_tokens = []
+    monkeypatch.setattr(et, "verify_linkedin_token", lambda tok: seen_tokens.append(tok) or ("ok", "Guha"))
+    monkeypatch.setattr(et, "load_target_groups", lambda: [])
+
+    rc = et.run_preflight(no_refresh=True, skip_groups=False, reload_env=True)
+    assert rc == 0
+    assert seen_tokens == ["fresh-token-123"]
+    assert et.os.environ["LINKEDIN_ACCESS_TOKEN"] == "fresh-token-123"
+    assert et.os.environ["POST_TO_GROUPS"] == "true"
+
+
+def test_listen_callbacks_all_guarded_by_preflight():
+    src = (ROOT / "agent.py").read_text()
+    listen_section = src[src.index("elif args.listen:"):]
+    assert listen_section.count("preflight_auth_or_notify(") >= 6
