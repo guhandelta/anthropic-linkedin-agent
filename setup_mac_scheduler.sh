@@ -47,8 +47,7 @@ cat <<EOF > "$PLIST_PATH"
     <!-- Command and arguments to execute -->
     <key>ProgramArguments</key>
     <array>
-        <string>$PYTHON_BIN</string>
-        <string>$PROJECT_DIR/agent.py</string>
+        <string>$PROJECT_DIR/run.sh</string>
     </array>
 
     <!-- Working directory set to the project root for local file access -->

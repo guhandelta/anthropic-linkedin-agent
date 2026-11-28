@@ -20,4 +20,20 @@ if [ ! -f "$PYTHON_BIN" ]; then
     exit 1
 fi
 
+# Skip LinkedIn auth/cookie preflight for modes that never publish
+SKIP_PREFLIGHT=0
+for arg in "$@"; do
+    case "$arg" in
+        --dry-run|--setup-bot|--help|-h)
+            SKIP_PREFLIGHT=1
+            break
+            ;;
+    esac
+done
+
+if [ "$SKIP_PREFLIGHT" -eq 0 ]; then
+    # Verify LinkedIn API token & Groups cookie BEFORE generating content or infographics
+    "$PYTHON_BIN" "$PROJECT_DIR/ensure_token.py"
+fi
+
 exec "$PYTHON_BIN" "$PROJECT_DIR/agent.py" "$@"
