@@ -727,5 +727,20 @@
         "claim": "The onTick Effect Event reads the latest count and increment without causing the interval to restart:"
       }
     ]
+  },
+  {
+    "date": "2026-11-28T18:45:30",
+    "draft_id": "20261128-747d4a14",
+    "source_domain": "developer.mozilla.org/en-US/docs/Web/API",
+    "headline": "Skip competing cross-tab sync jobs instead of queuing them",
+    "post_urn": "urn:li:share:7532515017167024128",
+    "chars": 2960,
+    "sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/LockManager/request",
+        "publication_date": null,
+        "claim": "If true, the lock request will only be granted if it is not already held. If it cannot be granted, the callback will be invoked with null instead of a Lock instance. The default value is false."
+      }
+    ]
   }
 ]
