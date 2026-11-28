@@ -751,5 +751,20 @@
     "post_urn": "direct",
     "chars": 2543,
     "sources": []
+  },
+  {
+    "date": "2026-11-28T22:14:56",
+    "draft_id": "20261128-597e5d86",
+    "source_domain": "azure.microsoft.com/en-us/blog",
+    "headline": "Let the canary see the workload—not just the clock",
+    "post_urn": "urn:li:share:7532567723193794561",
+    "chars": 2930,
+    "sources": [
+      {
+        "url": "https://azure.microsoft.com/en-us/blog/advancing-safe-deployment-practices/",
+        "publication_date": "2020-02-05",
+        "claim": "Policies are defined centrally and include mandatory health signals for monitoring the quality of software as well as mandatory ‘bake times’ between the different stages outlined above."
+      }
+    ]
   }
 ]

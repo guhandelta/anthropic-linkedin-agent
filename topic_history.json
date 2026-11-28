@@ -1480,5 +1480,49 @@
     "status": "drafted",
     "source": "developer.mozilla.org/en-US/docs/Web/API",
     "recorded_at": "2026-11-28"
+  },
+  {
+    "topic": "Tell autofill which address is shipping and which is billing",
+    "source_urls": [
+      "https://web.dev/learn/forms/autofill"
+    ],
+    "technical_takeaway": "Use autocomplete=\"shipping postal-code\" for the shipping ZIP/postal-code field and autocomplete=\"billing postal-code\" for its billing counterpart. The shipping or billing token comes before the field-purpose token. ([web.dev](https://web.dev/learn/forms/autofill))",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-11-28"
+  },
+  {
+    "topic": "Let canary deployments see a full workload cycle before promotion",
+    "source_urls": [
+      "https://azure.microsoft.com/en-us/blog/advancing-safe-deployment-practices/"
+    ],
+    "technical_takeaway": "Gate each rollout stage on both monitored health signals and a mandatory observation period. Choose that period to expose the change to representative workload variation, rather than promoting immediately after initial checks pass. Apply the same discipline to configuration changes, not just code.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "azure.microsoft.com/en-us/blog",
+    "recorded_at": "2026-11-28"
+  },
+  {
+    "topic": "Preserve the request method and form data across redirects",
+    "source_urls": [
+      "https://palletsprojects.com/blog/werkzeug-0-15-0-released"
+    ],
+    "technical_takeaway": "When a redirect must preserve the original request method and form data, use HTTP 308 and test those properties explicitly. Werkzeug’s 0.15.0 release provides a concrete example of adopting this behavior by default.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "palletsprojects.com/blog",
+    "recorded_at": "2026-11-28"
+  },
+  {
+    "topic": "Let the canary see the workload—not just the clock",
+    "source_urls": [
+      "https://azure.microsoft.com/en-us/blog/advancing-safe-deployment-practices/"
+    ],
+    "technical_takeaway": "Gate every rollout stage on both monitored health and a mandatory observation period selected to expose representative workload variation. Apply the gate to configuration as well as code, accepting slower promotion in exchange for more opportunity to detect problems at limited impact.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "azure.microsoft.com/en-us/blog",
+    "recorded_at": "2026-11-28"
   }
 ]
