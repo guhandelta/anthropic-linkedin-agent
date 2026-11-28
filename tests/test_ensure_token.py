@@ -262,3 +262,31 @@ def test_workflow_and_scripts_wire_preflight_cleanly():
 
     sched = (ROOT / "setup_mac_scheduler.sh").read_text()
     assert "$PROJECT_DIR/run.sh" in sched
+
+
+def test_agent_preflight_helper_and_unique_target_groups(monkeypatch):
+    import agent
+    import yaml
+
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
+    groups = [g.strip() for g in cfg["linkedin"]["target_groups"]]
+    assert len(groups) == len(set(groups)), "Duplicate URLs found in config.yaml target_groups"
+
+    updates = []
+
+    class _FakeTG:
+        def update_progress(self, tid, msg):
+            updates.append((tid, msg))
+
+    monkeypatch.setattr(et, "run_preflight", lambda **kw: 0)
+    assert agent.preflight_auth_or_notify(_FakeTG(), 42) is True
+
+    updates.clear()
+    monkeypatch.setattr(et, "run_preflight", lambda **kw: 2)
+    assert agent.preflight_auth_or_notify(_FakeTG(), 42) is False
+    assert any("Groups session expired" in msg for _, msg in updates)
+
+    updates.clear()
+    monkeypatch.setattr(et, "run_preflight", lambda **kw: 1)
+    assert agent.preflight_auth_or_notify(_FakeTG(), 42) is False
+    assert any("API token expired" in msg for _, msg in updates)

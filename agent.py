@@ -2678,6 +2678,30 @@ def get_agent_status_text() -> str:
     return "\n".join(lines)
 
 
+def preflight_auth_or_notify(tg: TelegramReviewer | None = None, tracker_id: int | None = None) -> bool:
+    """Verify LinkedIn API token and Groups session before drafting/rendering in --listen mode.
+
+    Returns True when safe to proceed, False when auth/cookie failed (already alerted on Telegram).
+    """
+    try:
+        import ensure_token
+        if tg and tracker_id:
+            tg.update_progress(tracker_id, "🔐 Checking LinkedIn API token & Groups session...")
+        rc = ensure_token.run_preflight(no_refresh=True, skip_groups=False)
+    except Exception as exc:
+        print(f"⚠️ Preflight check raised an unexpected error: {exc}")
+        return True
+    if rc == 0:
+        return True
+    if tg and tracker_id:
+        reason = "LinkedIn API token expired" if rc == 1 else "LinkedIn Groups session expired"
+        tg.update_progress(
+            tracker_id,
+            f"⛔ Stopped before drafting: {reason}. Check the message above for the quick fix.",
+        )
+    return False
+
+
 # -----------------------------------------------------------------------------
 # Command-Line Interface & Daemon Listeners
 # -----------------------------------------------------------------------------
@@ -2722,6 +2746,8 @@ if __name__ == "__main__":
             LAST_TG_REQUEST.clear()
             LAST_TG_REQUEST.update(kind="topic", topic=t, source=None)
             tracker_id = tg.send_progress_tracker(f"Generating Post from Topic: {t[:40]}")
+            if not preflight_auth_or_notify(tg, tracker_id):
+                return
             try:
                 run(source_arg=None, dry_run=False, topic_arg=t, tg=tg, tracker_id=tracker_id)
             except Exception as e:
@@ -2730,6 +2756,8 @@ if __name__ == "__main__":
 
         def on_telegram_direct(text: str, custom_image_path: Path | None = None, generate_infographic: bool = True):
             tracker_id = tg.send_progress_tracker("Processing Direct Post")
+            if not preflight_auth_or_notify(tg, tracker_id):
+                return
             try:
                 handle_direct_post(text, custom_image_path=custom_image_path, generate_infographic=generate_infographic, tg=tg, tracker_id=tracker_id)
             except Exception as e:
@@ -2740,6 +2768,8 @@ if __name__ == "__main__":
             LAST_TG_REQUEST.clear()
             LAST_TG_REQUEST.update(kind="daily")
             tracker_id = tg.send_progress_tracker("Daily LinkedIn Post Pipeline")
+            if not preflight_auth_or_notify(tg, tracker_id):
+                return
             try:
                 run(source_arg=None, dry_run=False, tg=tg, tracker_id=tracker_id)
             except Exception as e:
@@ -2747,6 +2777,8 @@ if __name__ == "__main__":
                 tg.update_progress(tracker_id, f"⚠️ Error in daily post: {str(e)[:250]}")
 
         def on_telegram_suggest():
+            if not preflight_auth_or_notify(tg):
+                return
             try:
                 suggestions = suggest_topics(count=3)
                 choice = tg.choose_topic("suggest-" + uuid.uuid4().hex[:6], suggestions)
@@ -2764,9 +2796,13 @@ if __name__ == "__main__":
             req = dict(LAST_TG_REQUEST)
             if req.get("kind") == "topic" and req.get("topic"):
                 tracker_id = tg.send_progress_tracker(f"Trying again: {req['topic'][:40]}")
+                if not preflight_auth_or_notify(tg, tracker_id):
+                    return
                 run(source_arg=req.get("source"), dry_run=False, topic_arg=req["topic"], tg=tg, tracker_id=tracker_id)
             elif req.get("kind") == "daily":
                 tracker_id = tg.send_progress_tracker("Trying again: daily LinkedIn post")
+                if not preflight_auth_or_notify(tg, tracker_id):
+                    return
                 run(source_arg=None, dry_run=False, tg=tg, tracker_id=tracker_id)
             else:
                 tg._call("sendMessage", chat_id=tg.chat_id,
