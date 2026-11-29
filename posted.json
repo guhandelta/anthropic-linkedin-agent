@@ -766,5 +766,20 @@
         "claim": "Policies are defined centrally and include mandatory health signals for monitoring the quality of software as well as mandatory ‘bake times’ between the different stages outlined above."
       }
     ]
+  },
+  {
+    "date": "2026-11-29T22:27:52",
+    "draft_id": "20261129-1635a171",
+    "source_domain": "huggingface.co/models?sort=trending",
+    "headline": "20 ms look-ahead ≠ 20 ms streaming latency",
+    "post_urn": "urn:li:share:7532933372248215552",
+    "chars": 2961,
+    "sources": [
+      {
+        "url": "https://huggingface.co/inworld/voice-isolator",
+        "publication_date": null,
+        "claim": "The realtime model, voice-isolator-v1-realtime , is causal, with a trained look-ahead of 0, 20 or 40 ms; its algorithmic latency is 63 ms at 20 ms of look-ahead."
+      }
+    ]
   }
 ]

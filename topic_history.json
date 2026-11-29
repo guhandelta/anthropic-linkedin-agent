@@ -1524,5 +1524,49 @@
     "status": "drafted",
     "source": "azure.microsoft.com/en-us/blog",
     "recorded_at": "2026-11-28"
+  },
+  {
+    "topic": "Equal grid columns need minmax(0, 1fr), not just 1fr",
+    "source_urls": [
+      "https://web.dev/learn/css/grid"
+    ],
+    "technical_takeaway": "For three equal-width tracks, use grid-template-columns: repeat(3, minmax(0, 1fr)). Unlike bare 1fr, the zero minimum prevents intrinsic content sizing from determining the minimum track width; the container space remaining after gaps is divided equally. ([web.dev](https://web.dev/learn/css/grid))",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-11-29"
+  },
+  {
+    "topic": "Make breaking TypeScript changes opt-in—but disclose their global reach",
+    "source_urls": [
+      "https://mui.com/blog/pattern-type-only-breaking-changes-minor-versions/"
+    ],
+    "technical_takeaway": "Expose an empty feature-flag interface and conditionally derive callback types from its augmented properties. Provide a type-only import that enables the expanded union. Document both risks: consumers who omit the import can receive inaccurate types, while consumers who include it may need to update other affected callbacks.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "mui.com/blog",
+    "recorded_at": "2026-11-29"
+  },
+  {
+    "topic": "20 ms of look-ahead does not mean 20 ms of streaming latency",
+    "source_urls": [
+      "https://huggingface.co/inworld/voice-isolator"
+    ],
+    "technical_takeaway": "The realtime checkpoint reports 63 ms of algorithmic latency with 20 ms of look-ahead. Treat that as the model-side latency budget, not an end-to-end guarantee. Its streaming example processes 48 kHz mono audio through session.push() and calls session.flush() after the source ends to retrieve remaining samples.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "huggingface.co/models?sort=trending",
+    "recorded_at": "2026-11-29"
+  },
+  {
+    "topic": "20 ms look-ahead ≠ 20 ms streaming latency",
+    "source_urls": [
+      "https://huggingface.co/inworld/voice-isolator"
+    ],
+    "technical_takeaway": "Budget 63 ms of model-side algorithmic latency for the realtime checkpoint at 20 ms look-ahead, without treating it as an end-to-end guarantee. Follow the documented 48 kHz mono streaming lifecycle: process chunks with session.push(), then retrieve remaining samples with session.flush() after the source ends.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "huggingface.co/models?sort=trending",
+    "recorded_at": "2026-11-29"
   }
 ]
