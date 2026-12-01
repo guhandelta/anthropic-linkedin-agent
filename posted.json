@@ -781,5 +781,14 @@
         "claim": "The realtime model, voice-isolator-v1-realtime , is causal, with a trained look-ahead of 0, 20 or 40 ms; its algorithmic latency is 63 ms at 20 ms of look-ahead."
       }
     ]
+  },
+  {
+    "date": "2026-12-01T22:11:56",
+    "draft_id": "20261201-direct-ae7def",
+    "source_domain": "Direct Post",
+    "headline": "Queue Mutations, Preserve Order",
+    "post_urn": "direct",
+    "chars": 2929,
+    "sources": []
   }
 ]
