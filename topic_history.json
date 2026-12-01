@@ -1568,5 +1568,38 @@
     "status": "drafted",
     "source": "huggingface.co/models?sort=trending",
     "recorded_at": "2026-11-29"
+  },
+  {
+    "topic": "useActionState queues mutations—it does not run them in parallel",
+    "source_urls": [
+      "https://react.dev/reference/react/useActionState"
+    ],
+    "technical_takeaway": "Calls dispatched through the same useActionState Hook execute sequentially because each receives the previous Action’s result. Pair it with useOptimistic for immediate visual feedback; when Actions should execute in parallel, the documentation recommends useState and useTransition directly. ([react.dev](https://react.dev/reference/react/useActionState))",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-01"
+  },
+  {
+    "topic": "AbortSignal.timeout() is an active-time budget, not a wall-clock deadline",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static"
+    ],
+    "technical_takeaway": "Pass AbortSignal.timeout(5000) as fetch's signal to abort after five seconds of active time. Handle TimeoutError separately from AbortError, and account for the timeout pausing in suspended workers or while the document is in the back-forward cache. ([developer.mozilla.org](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static))",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-01"
+  },
+  {
+    "topic": "Temporarily mute signals instead of removing event-driven decoupling",
+    "source_urls": [
+      "https://palletsprojects.com/blog/blinker-1-6-released"
+    ],
+    "technical_takeaway": "Blinker 1.6 introduced temporary signal muting. For workflows that intentionally should not trigger receivers, consider this capability rather than adding suppression flags throughout receiver logic.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "palletsprojects.com/blog",
+    "recorded_at": "2026-12-01"
   }
 ]
