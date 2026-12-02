@@ -1601,5 +1601,38 @@
     "status": "suggested",
     "source": "palletsprojects.com/blog",
     "recorded_at": "2026-12-01"
+  },
+  {
+    "topic": "Abort listeners need cleanup even with once: true",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal"
+    ],
+    "technical_takeaway": "When combining cancellation signals with AbortSignal.any(), use a named abort listener and remove it in a finally block. Keep response-body consumption inside that scope with return await response.text(), so cleanup happens after the body finishes. fetch() does not remove listeners added by application code.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-02"
+  },
+  {
+    "topic": "Equal fr units do not guarantee equal grid columns",
+    "source_urls": [
+      "https://web.dev/learn/css/grid"
+    ],
+    "technical_takeaway": "Use grid-template-columns: repeat(3, minmax(0, 1fr)); for three equal-width tracks. Unlike bare 1fr, the explicit zero minimum prevents intrinsic content sizing from determining each track's minimum width.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-02"
+  },
+  {
+    "topic": "Compact older conversation context before long-running agents hit token limits",
+    "source_urls": [
+      "https://www.anthropic.com/news/claude-sonnet-4-6"
+    ],
+    "technical_takeaway": "Anthropic’s Sonnet 4.6 announcement introduced beta context compaction, which automatically summarizes older context as conversations approach their limits. This provides a concrete upgrade to investigate for long-running agent sessions. ([anthropic.com](https://www.anthropic.com/news/claude-sonnet-4-6))",
+    "kind": "upgrade",
+    "status": "suggested",
+    "source": "anthropic.com/news",
+    "recorded_at": "2026-12-02"
   }
 ]
