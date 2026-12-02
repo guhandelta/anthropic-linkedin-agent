@@ -790,5 +790,14 @@
     "post_urn": "direct",
     "chars": 2929,
     "sources": []
+  },
+  {
+    "date": "2026-12-02T15:58:48",
+    "draft_id": "20261202-direct-fe7514",
+    "source_domain": "Direct Post",
+    "headline": "Secure UX Shapes Behavior",
+    "post_urn": "direct",
+    "chars": 2845,
+    "sources": []
   }
 ]
