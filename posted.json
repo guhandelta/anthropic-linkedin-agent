@@ -799,5 +799,20 @@
     "post_urn": "direct",
     "chars": 2845,
     "sources": []
+  },
+  {
+    "date": "2026-12-03T17:06:27",
+    "draft_id": "20261203-1cfaf33e",
+    "source_domain": "web.dev/learn",
+    "headline": "Move the parser library into the worker—not just the parsing call",
+    "post_urn": "urn:li:share:7534302029482115072",
+    "chars": 2952,
+    "sources": [
+      {
+        "url": "https://web.dev/learn/performance/web-worker-demo",
+        "publication_date": null,
+        "claim": "This means that the cost of downloading, parsing, and compiling the exif-reader script takes place off the main thread."
+      }
+    ]
   }
 ]

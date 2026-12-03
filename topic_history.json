@@ -1634,5 +1634,49 @@
     "status": "suggested",
     "source": "anthropic.com/news",
     "recorded_at": "2026-12-02"
+  },
+  {
+    "topic": "Move the parser library into the worker—not just the parsing call",
+    "source_urls": [
+      "https://web.dev/learn/performance/web-worker-demo"
+    ],
+    "technical_takeaway": "Send an image URL to a dedicated worker with postMessage(). Load the metadata parser inside the worker, fetch and process the image there, and return the result so the main thread only updates the interface.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-03"
+  },
+  {
+    "topic": "Flush print-specific React state before the print dialog opens",
+    "source_urls": [
+      "https://react.dev/reference/react-dom/flushSync"
+    ],
+    "technical_takeaway": "Inside a beforeprint event handler, wrap the print-state update in flushSync(() => setIsPrinting(true)), then reset it in afterprint. React updates the DOM before flushSync returns. Treat this as a last resort: flushSync can hurt performance and force pending Suspense boundaries to display fallbacks.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-03"
+  },
+  {
+    "topic": "Reorder DOM elements without losing their state",
+    "source_urls": [
+      "https://web.dev/blog/web-platform-10-2025"
+    ],
+    "technical_takeaway": "The moveBefore() method moves an immediate child before another child while retaining element state. The post verifies Firefox support on Element, DocumentFragment, and Document, making this a concrete API to evaluate for state-sensitive reordering.",
+    "kind": "upgrade",
+    "status": "suggested",
+    "source": "web.dev/blog",
+    "recorded_at": "2026-12-03"
+  },
+  {
+    "topic": "Move the parser library into the worker—not just the parsing call",
+    "source_urls": [
+      "https://web.dev/learn/performance/web-worker-demo"
+    ],
+    "technical_takeaway": "Send the image URL to a dedicated worker with postMessage(). Load the parser inside that worker, fetch and process the image there, and return the result for the main thread to display. Keep the demo's limitations explicit: its requests use a proxy because of CORS limitations, and its simplified promises omit failure rejections.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-03"
   }
 ]
