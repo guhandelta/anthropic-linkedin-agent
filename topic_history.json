@@ -1678,5 +1678,49 @@
     "status": "drafted",
     "source": "web.dev/learn",
     "recorded_at": "2026-12-03"
+  },
+  {
+    "topic": "After await, mark the Transition again",
+    "source_urls": [
+      "https://react.dev/reference/react/useTransition"
+    ],
+    "technical_takeaway": "Wrap the state update after await in another startTransition call: startTransition(async () => { const result = await loadData(); startTransition(() => setData(result)); }). React documents this extra wrapper as a current limitation, not a request-ordering solution. ([react.dev](https://react.dev/reference/react/useTransition))",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-04"
+  },
+  {
+    "topic": "Clean up abort listeners even when requests succeed",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal"
+    ],
+    "technical_takeaway": "Use a named abort handler and remove it in a finally block. When fetching a response body, use return await response.text() inside try so cleanup happens after body consumption, not immediately after receiving headers. This cleanup concerns listeners your code adds, not fetch's internal abort handling. ([developer.mozilla.org](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal))",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-04"
+  },
+  {
+    "topic": "Download Go modules before multi-platform builds split by architecture",
+    "source_urls": [
+      "https://www.docker.com/blog/faster-multi-platform-builds-dockerfile-cross-compilation-guide/"
+    ],
+    "technical_takeaway": "Use FROM --platform=$BUILDPLATFORM for the build stage. Copy go.mod and go.sum, then run go mod download before declaring ARG TARGETOS TARGETARCH. Afterward, compile with GOOS=$TARGETOS GOARCH=$TARGETARCH. This shares dependency downloads across target builds and preserves their cached layer when only application source changes. ([docker.com](https://www.docker.com/blog/faster-multi-platform-builds-dockerfile-cross-compilation-guide/))",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "docker.com/blog",
+    "recorded_at": "2026-12-04"
+  },
+  {
+    "topic": "Clean up abort listeners—even when requests succeed",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal"
+    ],
+    "technical_takeaway": "Audit repeated requests combining long-lived and per-request signals. Keep a named custom abort handler and remove it in finally on success or failure. Use return await response.text() inside try so cleanup waits for body consumption. This concerns listeners your code adds, not fetch's internal abort handling; use the global signal directly when combination is unnecessary.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-04"
   }
 ]

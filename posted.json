@@ -814,5 +814,20 @@
         "claim": "This means that the cost of downloading, parsing, and compiling the exif-reader script takes place off the main thread."
       }
     ]
+  },
+  {
+    "date": "2026-12-04T22:34:07",
+    "draft_id": "20261204-349bf281",
+    "source_domain": "developer.mozilla.org/en-US/docs/Web/API",
+    "headline": "Clean up abort listeners—even when requests succeed",
+    "post_urn": "urn:li:share:7534746878626775040",
+    "chars": 2941,
+    "sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal",
+        "publication_date": null,
+        "claim": "Repeated calls can therefore retain combined signals and their listeners for as long as the global signal remains reachable and the combined signals remain non-aborted."
+      }
+    ]
   }
 ]
