@@ -1722,5 +1722,49 @@
     "status": "drafted",
     "source": "developer.mozilla.org/en-US/docs/Web/API",
     "recorded_at": "2026-12-04"
+  },
+  {
+    "topic": "Defer slow React rendering—not the input or the network request",
+    "source_urls": [
+      "https://react.dev/reference/react/useDeferredValue"
+    ],
+    "technical_takeaway": "Keep the input bound to immediate state, derive deferredText with useDeferredValue(text), and pass deferredText to a memo-wrapped slow list. Memoization lets the list skip the urgent render while its deferred prop is unchanged; React can interrupt the subsequent background render for another keystroke. This does not make rendering faster or reduce network requests by itself. ([react.dev](https://react.dev/reference/react/useDeferredValue))",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-05"
+  },
+  {
+    "topic": "Use COPY --link to decouple application layers from base-image updates",
+    "source_urls": [
+      "https://www.docker.com/blog/image-rebase-and-improved-remote-cache-support-in-new-buildkit/"
+    ],
+    "technical_takeaway": "For suitable multi-stage builds, use COPY --from=build --link /out/myapp /bin/ and export/import build cache. BuildKit can reuse the unchanged artifact layer when the runtime base changes. Audit destination paths first: --link does not follow existing destination symlinks, and directory destinations should be unambiguous. ([docker.com](https://www.docker.com/blog/image-rebase-and-improved-remote-cache-support-in-new-buildkit/))",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "docker.com/blog",
+    "recorded_at": "2026-12-05"
+  },
+  {
+    "topic": "Generated versions are not a complete edit history",
+    "source_urls": [
+      "https://v0.dev/docs/versions"
+    ],
+    "technical_takeaway": "v0 creates versions when a message updates a code block, but direct code or file edits do not create versions. Treat version history as generation checkpoints, not a record of every edit. To deploy an earlier version, restore it first; restoration creates a new latest version rather than rewinding the history. ([v0.app](https://v0.app/docs/versions))",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "v0.dev/docs",
+    "recorded_at": "2026-12-05"
+  },
+  {
+    "topic": "Decouple application layers from base-image refreshes with COPY --link",
+    "source_urls": [
+      "https://www.docker.com/blog/image-rebase-and-improved-remote-cache-support-in-new-buildkit/"
+    ],
+    "technical_takeaway": "For a suitable multi-stage build, audit destination paths, use COPY --from=build --link /out/myapp /bin/, and export/import build cache. BuildKit can reuse the unchanged application layer when the runtime base changes, but linked copies cannot follow existing destination symlinks or rely on ambiguous destination-directory detection; local OCI export still requires pulling layers.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "docker.com/blog",
+    "recorded_at": "2026-12-05"
   }
 ]

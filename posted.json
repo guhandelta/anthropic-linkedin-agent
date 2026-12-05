@@ -829,5 +829,20 @@
         "claim": "Repeated calls can therefore retain combined signals and their listeners for as long as the global signal remains reachable and the combined signals remain non-aborted."
       }
     ]
+  },
+  {
+    "date": "2026-12-05T22:13:41",
+    "draft_id": "20261205-8df536a0",
+    "source_domain": "docker.com/blog",
+    "headline": "Decouple application layers from base-image refreshes with COPY --link",
+    "post_urn": "urn:li:share:7535104126301671425",
+    "chars": 2936,
+    "sources": [
+      {
+        "url": "https://www.docker.com/blog/image-rebase-and-improved-remote-cache-support-in-new-buildkit/",
+        "publication_date": "2022-03-17",
+        "claim": "This is because copying myapp to the /bin/ directory does not depend on Alpine files anymore."
+      }
+    ]
   }
 ]
