@@ -844,5 +844,20 @@
         "claim": "This is because copying myapp to the /bin/ directory does not depend on Alpine files anymore."
       }
     ]
+  },
+  {
+    "date": "2026-12-06T22:20:15",
+    "draft_id": "20261206-6da96e04",
+    "source_domain": "react.dev/reference",
+    "headline": "Defer slow React renders—not network requests",
+    "post_urn": "urn:li:share:7535468168660615168",
+    "chars": 2940,
+    "sources": [
+      {
+        "url": "https://react.dev/reference/react/useDeferredValue",
+        "publication_date": null,
+        "claim": "useDeferredValue does not by itself prevent extra network requests."
+      }
+    ]
   }
 ]

@@ -1766,5 +1766,49 @@
     "status": "drafted",
     "source": "docker.com/blog",
     "recorded_at": "2026-12-05"
+  },
+  {
+    "topic": "Defer slow React renders—not network requests",
+    "source_urls": [
+      "https://react.dev/reference/react/useDeferredValue"
+    ],
+    "technical_takeaway": "Keep the input bound to immediate state and pass a deferred value to the expensive results component. Memoize that component so it can skip rendering while the deferred prop is unchanged. React can interrupt the background render for new keystrokes, but useDeferredValue does not itself reduce network requests; debounce requests separately when needed.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-06"
+  },
+  {
+    "topic": "Personalize by cohort, not visitor ID, to preserve CDN cache reuse",
+    "source_urls": [
+      "https://www.builder.io/c/docs/performance-and-uptime"
+    ],
+    "technical_takeaway": "For Builder Content API requests, use low-cardinality userAttributes such as region, plan, or isNewUser. Avoid visitor IDs, timestamps, random tokens, and free-text values; keep query-parameter ordering consistent for intermediate-cache deduplication. ([builder.io](https://www.builder.io/c/docs/performance-and-uptime))",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "builder.io/c/docs/intro",
+    "recorded_at": "2026-12-06"
+  },
+  {
+    "topic": "A/B test real pages before committing to a CMS migration",
+    "source_urls": [
+      "https://www.builder.io/customer-stories/uswitch"
+    ],
+    "technical_takeaway": "Rebuild representative high-traffic pages in the candidate CMS, then A/B test Core Web Vitals, DOM complexity, and click-through rates against the existing versions. Use the results as a performance gate before approving the full migration.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "builder.io/customer-stories",
+    "recorded_at": "2026-12-06"
+  },
+  {
+    "topic": "Defer slow React renders—not network requests",
+    "source_urls": [
+      "https://react.dev/reference/react/useDeferredValue"
+    ],
+    "technical_takeaway": "Keep the input bound to immediate state, pass a deferred query to a memoized expensive results component, and debounce requests separately when fewer requests are needed. Deferred rendering is interruptible, but it does not make rendering faster or itself reduce network requests.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-06"
   }
 ]
