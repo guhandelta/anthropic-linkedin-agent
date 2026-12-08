@@ -859,5 +859,20 @@
         "claim": "useDeferredValue does not by itself prevent extra network requests."
       }
     ]
+  },
+  {
+    "date": "2026-12-08T04:04:44",
+    "draft_id": "20261208-a025c76f",
+    "source_domain": "web.dev/learn",
+    "headline": "Why loading=\"lazy\" Delays Above-The-Fold Images and Hurts LCP",
+    "post_urn": "urn:li:share:7535917247543005185",
+    "chars": 2931,
+    "sources": [
+      {
+        "url": "https://web.dev/learn/performance/lazy-load-images-and-iframe-elements",
+        "date": "2023-11-01",
+        "claim": "Images that are lazy loaded need to wait for the browser to finish layout in order to know if the image's final position is within the viewport. This means that if an <img> element in the visible viewport has a loading=\"lazy\" attribute, it's only requested after all CSS is downloaded, parsed, and applied to the page—as opposed to being fetched as soon as it is discovered by the preload scanner in the raw markup."
+      }
+    ]
   }
 ]

@@ -1810,5 +1810,49 @@
     "status": "drafted",
     "source": "react.dev/reference",
     "recorded_at": "2026-12-06"
+  },
+  {
+    "topic": "Fix stuck React form indicators by moving useFormStatus inside the form",
+    "source_urls": [
+      "https://react.dev/reference/react-dom/hooks/useFormStatus"
+    ],
+    "technical_takeaway": "Extract a SubmitButton component, render it inside <form action={submit}>, and call useFormStatus from react-dom there. Use pending to disable the button and display submission feedback.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-08"
+  },
+  {
+    "topic": "Keep loading=\"lazy\" off above-the-fold images to protect the preload scanner",
+    "source_urls": [
+      "https://web.dev/learn/performance/lazy-load-images-and-iframe-elements"
+    ],
+    "technical_takeaway": "Never add loading=\"lazy\" to above-the-fold or hero images (especially LCP candidates). Lazy-loaded images cannot be speculatively fetched from the raw HTML stream by the preload scanner; the browser must wait until all stylesheets are downloaded, parsed, and applied before computing layout to verify the image's viewport visibility, significantly regressing Largest Contentful Paint.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-08"
+  },
+  {
+    "topic": "Use type instead of entryTypes to capture buffered performance metrics",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver/observe"
+    ],
+    "technical_takeaway": "To capture historical performance events such as paint, navigation, or early resource timings, invoke PerformanceObserver.observe() using { type: '...', buffered: true }. The buffered option is strictly invalid alongside entryTypes, meaning you must register multiple buffered event categories by calling .observe() separately for each single type on the same observer.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-08"
+  },
+  {
+    "topic": "Why loading=\"lazy\" Delays Above-The-Fold Images and Hurts LCP",
+    "source_urls": [
+      "https://web.dev/learn/performance/lazy-load-images-and-iframe-elements"
+    ],
+    "technical_takeaway": "Never add loading=\"lazy\" to above-the-fold or hero images (especially LCP candidates). Lazy-loaded images cannot be speculatively fetched from the raw HTML stream by the preload scanner; the browser must wait until all stylesheets are downloaded, parsed, and applied before computing layout to verify the image's viewport visibility, significantly regressing Largest Contentful Paint.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-08"
   }
 ]
