@@ -1854,5 +1854,50 @@
     "status": "drafted",
     "source": "web.dev/learn",
     "recorded_at": "2026-12-08"
+  },
+  {
+    "topic": "Drain MutationObserver with takeRecords() before disconnecting",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/takeRecords"
+    ],
+    "technical_takeaway": "MutationObserver delivers mutation records asynchronously in microtasks. Calling observer.disconnect() terminates observation and drops any pending records waiting in the observer's queue. To avoid missing DOM changes right before component unmount or cleanup, call observer.takeRecords() immediately prior to observer.disconnect() and pass any returned records to your callback handler.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-09"
+  },
+  {
+    "topic": "Pair formmethod=\"dialog\" with formnovalidate to Prevent Dismissal Traps",
+    "source_urls": [
+      "https://web.dev/learn/html/forms"
+    ],
+    "technical_takeaway": "When adding a native HTML close button to a form inside a <dialog>, always add the boolean attribute `formnovalidate` alongside `formmethod=\"dialog\"`. Submitting a form triggers constraint validation before executing formmethod overrides, so omitting `formnovalidate` causes browser validation errors on invalid or empty required fields and prevents the modal from closing.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-09"
+  },
+  {
+    "topic": "Defer Uncontrolled Form Resets with requestFormReset",
+    "source_urls": [
+      "https://react.dev/reference/react-dom/requestFormReset"
+    ],
+    "technical_takeaway": "React automatically resets uncontrolled inputs after a successful `<form action={...}>`, but manual form handling (such as `onSubmit` combined with `startTransition`) misses this behavior. Calling `form.reset()` clears inputs immediately while the async submission is pending. Calling `requestFormReset(form)` within the transition tells React to defer resetting uncontrolled fields until the transition completes, matching native action reset semantics.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-09"
+  },
+  {
+    "topic": "Why Calling disconnect() on MutationObserver Can Silently Drop DOM Changes",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/takeRecords",
+      "https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/disconnect"
+    ],
+    "technical_takeaway": "Calling MutationObserver.prototype.disconnect() immediately stops observation and discards all detected DOM mutations waiting in the notification queue. To prevent losing state changes right before teardown, invoke takeRecords() immediately prior to disconnect() to drain and process any pending MutationRecord objects, keeping in mind that takeRecords() leaves the internal queue empty and observation ceases until observe() is explicitly called again.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-09"
   }
 ]

@@ -874,5 +874,25 @@
         "claim": "Images that are lazy loaded need to wait for the browser to finish layout in order to know if the image's final position is within the viewport. This means that if an <img> element in the visible viewport has a loading=\"lazy\" attribute, it's only requested after all CSS is downloaded, parsed, and applied to the page—as opposed to being fetched as soon as it is discovered by the preload scanner in the raw markup."
       }
     ]
+  },
+  {
+    "date": "2026-12-09T01:29:43",
+    "draft_id": "20261209-10e4af5e",
+    "source_domain": "developer.mozilla.org/en-US/docs/Web/API",
+    "headline": "Why Calling disconnect() on MutationObserver Can Silently Drop DOM Changes",
+    "post_urn": "urn:li:share:7536240625348689920",
+    "chars": 2920,
+    "sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/takeRecords",
+        "publication_date": "2024-07-26",
+        "claim": "The most common use case for this is to immediately fetch all pending mutation records immediately prior to disconnecting the observer, so that any pending mutations can be processed when shutting down the observer."
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver/disconnect",
+        "publication_date": "2024-07-26",
+        "claim": "All notifications of mutations that have already been detected, but not yet reported to the observer, are discarded. To hold on to and handle the detected but unreported mutations, use the takeRecords() method."
+      }
+    ]
   }
 ]
