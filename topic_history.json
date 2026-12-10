@@ -1899,5 +1899,49 @@
     "status": "drafted",
     "source": "developer.mozilla.org/en-US/docs/Web/API",
     "recorded_at": "2026-12-09"
+  },
+  {
+    "topic": "Why ResizeObserver Throws Undelivered Notifications Errors",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver"
+    ],
+    "technical_takeaway": "ResizeObserver invokes callbacks before paint, re-evaluating style and layout. To prevent infinite cycles and browser lockups, browsers only process resize events for elements deeper in the DOM during subsequent iterations. Mutating the layout of an ancestor or shallower element in the callback defers notifications to the next paint and fires an error event on Window with the message 'ResizeObserver loop completed with undelivered notifications'. To prevent these errors and layout flashes, avoid mutating shallower DOM elements synchronously inside the observer callback, or defer the mutation using requestAnimationFrame.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-10"
+  },
+  {
+    "topic": "Inlined @font-face still waits for external CSS",
+    "source_urls": [
+      "https://web.dev/learn/performance/optimize-web-fonts"
+    ],
+    "technical_takeaway": "Browsers conserve bandwidth by deferring font file downloads until layout tree construction confirms an element actually matches and uses that @font-face definition. Because layout cannot be computed until all render-blocking stylesheets are fetched and parsed, inlining @font-face in <style> tags does not initiate font requests ahead of external CSS. To fetch a critical above-the-fold font immediately during initial HTML discovery, use <link rel=\"preload\" as=\"font\" type=\"font/woff2\" crossorigin> instead, ensuring the crossorigin attribute is present even for same-origin assets.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-10"
+  },
+  {
+    "topic": "Spread failover headroom across three zones to reduce overprovisioning",
+    "source_urls": [
+      "https://azure.microsoft.com/en-us/blog/two-zones-or-three-a-design-framework-for-zone-resilient-azure-workloads/"
+    ],
+    "technical_takeaway": "To survive the loss of a single availability zone at full capacity, a two-zone active-active architecture requires each zone to run at 50% utilization (requiring 200% total provisioned capacity). Spreading the workload across three zones requires only 50% total surplus capacity (provisioning 150% total, or 50% headroom per zone distributed over three zones), lowering overall compute overhead while satisfying single-zone failure targets.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "azure.microsoft.com/en-us/blog",
+    "recorded_at": "2026-12-10"
+  },
+  {
+    "topic": "Why ResizeObserver Throws Undelivered Notifications Errors",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver"
+    ],
+    "technical_takeaway": "ResizeObserver callbacks run before paint and re-evaluate layout. To prevent browser lockup, subsequent iterations only process elements deeper in the DOM. Shallower mutations defer notifications to the next paint and fire an error event on Window. To avoid errors and layout flashes, guard mutations against cyclic size changes or defer them with requestAnimationFrame.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-10"
   }
 ]

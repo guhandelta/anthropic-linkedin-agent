@@ -894,5 +894,20 @@
         "claim": "All notifications of mutations that have already been detected, but not yet reported to the observer, are discarded. To hold on to and handle the detected but unreported mutations, use the takeRecords() method."
       }
     ]
+  },
+  {
+    "date": "2026-12-10T05:58:35",
+    "draft_id": "20261210-c6ed3eaf",
+    "source_domain": "developer.mozilla.org/en-US/docs/Web/API",
+    "headline": "Why ResizeObserver Throws Undelivered Notifications Errors",
+    "post_urn": "urn:li:share:7536670675680546817",
+    "chars": 2939,
+    "sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver",
+        "publication_date": "2025-11-07",
+        "claim": "Infinite loops from cyclic dependencies are addressed by only processing elements deeper in the DOM during each iteration. Resize events that don't meet that condition are deferred to the next paint, and an error event is fired on the Window object, with the well-defined message string: ResizeObserver loop completed with undelivered notifications."
+      }
+    ]
   }
 ]
