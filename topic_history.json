@@ -1976,5 +1976,38 @@
     "status": "suggested",
     "source": "web.dev/learn",
     "recorded_at": "2026-12-11"
+  },
+  {
+    "topic": "Pass willReadFrequently: true when repeatedly reading 2D canvas pixels",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getContext"
+    ],
+    "technical_takeaway": "When an application needs to read pixel data frequently from a 2D canvas via getImageData()—such as in color pickers, video processing, or computer vision loops—pass { willReadFrequently: true } to canvas.getContext('2d', { willReadFrequently: true }). This signals the browser to use a software-backed canvas rather than a hardware-accelerated one, avoiding expensive GPU pipeline readback stalls and saving memory. Because getContext() caches and returns the initial context instance on subsequent invocations, this option must be supplied on first creation.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-11"
+  },
+  {
+    "topic": "Inlined @font-face rules delay font downloads until external render-blocking CSS loads",
+    "source_urls": [
+      "https://web.dev/learn/performance/optimize-web-fonts"
+    ],
+    "technical_takeaway": "Inlining `@font-face` declarations in `<head>` HTML avoids an extra network hop to discover font URLs, but it does not trigger an immediate download of the font binaries. Browsers conserve bandwidth by downloading web fonts only after layout confirms that an element on the page requires them, which requires all render-blocking stylesheets to be downloaded and parsed first. To start fetching font binaries earlier without waiting for external CSS to resolve, explicitly pair them with `<link rel=\"preload\" as=\"font\" crossorigin>`.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-11"
+  },
+  {
+    "topic": "Next.js after() API",
+    "source_urls": [
+      "https://nextjs.org/blog/next-15-1"
+    ],
+    "technical_takeaway": "The after() API allows developers to schedule non-critical tasks, such as logging and analytics, to execute only after the server response has fully streamed to the client, ensuring background operations do not block the primary request.",
+    "kind": "update",
+    "status": "suggested",
+    "source": "nextjs.org/blog",
+    "recorded_at": "2026-12-11"
   }
 ]
