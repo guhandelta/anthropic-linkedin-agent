@@ -1943,5 +1943,38 @@
     "status": "drafted",
     "source": "developer.mozilla.org/en-US/docs/Web/API",
     "recorded_at": "2026-12-10"
+  },
+  {
+    "topic": "flushSync can flush unrelated updates and trigger Suspense fallbacks",
+    "source_urls": [
+      "https://react.dev/reference/react-dom/flushSync"
+    ],
+    "technical_takeaway": "When using flushSync to force immediate DOM updates for third-party integrations, treat it as an intrusive operation: to preserve internal consistency, React may flush pending updates outside the callback (such as queued clicks or effects) before running the callback, and it can synchronously force pending Suspense boundaries to reveal their fallback UI.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-11"
+  },
+  {
+    "topic": "Transferable objects must be included in the data payload, not just the transfer list",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Transferable_objects"
+    ],
+    "technical_takeaway": "When transferring ownership of transferable objects (such as ArrayBuffers or MessagePorts) via postMessage() or structuredClone(), always ensure the object is part of the cloned or posted message object. The transfer list only dictates ownership-transfer mechanics rather than what gets sent; omitting the resource from the payload detaches it permanently from the sender without delivering it to the destination.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-11"
+  },
+  {
+    "topic": "Match CORS mode on rel=\"preconnect\" to prevent redundant connections",
+    "source_urls": [
+      "https://web.dev/learn/performance/resource-hints"
+    ],
+    "technical_takeaway": "When preconnecting to cross-origin servers for resources fetched with CORS (such as web font files), always specify the `crossorigin` attribute (for example, `<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>`). Because browser connection pools separate credentials and CORS contexts, omitting `crossorigin` creates a non-CORS connection that the browser cannot reuse for subsequent CORS requests, triggering a completely new connection negotiation and negating the preconnect optimization.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-11"
   }
 ]
