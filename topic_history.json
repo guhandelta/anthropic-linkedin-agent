@@ -2009,5 +2009,49 @@
     "status": "suggested",
     "source": "nextjs.org/blog",
     "recorded_at": "2026-12-11"
+  },
+  {
+    "topic": "Re-acquire screen wake locks on visibilitychange",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API"
+    ],
+    "technical_takeaway": "Calling navigator.wakeLock.request('screen') grants a WakeLockSentinel, but the browser automatically releases it when the document becomes hidden or inactive (e.g., when the user switches tabs or minimizes the window). Because a released WakeLockSentinel cannot be reused, applications that need uninterrupted wake locks must attach an event listener to 'visibilitychange' and request a fresh lock via navigator.wakeLock.request('screen') whenever document.visibilityState returns to 'visible'.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-11"
+  },
+  {
+    "topic": "Preserve V8 streaming compilation for JavaScript modules using the .mjs extension",
+    "source_urls": [
+      "https://web.dev/learn/performance/code-split-javascript"
+    ],
+    "technical_takeaway": "In Chromium browsers, the V8 engine compiles JavaScript incrementally as bytes arrive from the network via streaming compilation. However, because module scripts and non-module scripts share the same MIME type, V8 cannot determine script module semantics in time to stream-compile module scripts using the standard `.js` extension, effectively opting out of streaming compilation. To keep streaming compilation enabled without compiling away native ES modules, configure your build system to output production JavaScript modules with the `.mjs` extension.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-11"
+  },
+  {
+    "topic": "Attach Methods to Shared Prototypes to Cut Heap Memory in High-Cardinality Collections",
+    "source_urls": [
+      "https://tanstack.com/blog/tanstack-table-v9-memory-performance"
+    ],
+    "technical_takeaway": "When instantiating large numbers of objects in JavaScript (such as millions of table rows or data cells), avoid assigning methods as closure functions directly on each instance object. Instead, declare methods once on a shared prototype and reference instance state through `this`. This avoids allocating millions of duplicate functions and closure contexts, with the only tradeoff being that methods cannot be destructured from instances without losing their `this` context.",
+    "kind": "upgrade",
+    "status": "suggested",
+    "source": "tanstack.com/blog",
+    "recorded_at": "2026-12-11"
+  },
+  {
+    "topic": "Preserve V8 streaming compilation for JavaScript modules using the .mjs extension",
+    "source_urls": [
+      "https://web.dev/learn/performance/code-split-javascript"
+    ],
+    "technical_takeaway": "In Chromium browsers, the V8 engine compiles JavaScript incrementally as bytes arrive from the network via streaming compilation. However, because module scripts and non-module scripts share the same MIME type, V8 cannot determine script module semantics in time to stream-compile module scripts using the standard .js extension, effectively opting out of streaming compilation. To keep streaming compilation enabled without compiling away native ES modules, configure your build system to output production JavaScript modules with the .mjs extension.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-11"
   }
 ]

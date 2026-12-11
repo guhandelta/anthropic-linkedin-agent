@@ -909,5 +909,20 @@
         "claim": "Infinite loops from cyclic dependencies are addressed by only processing elements deeper in the DOM during each iteration. Resize events that don't meet that condition are deferred to the next paint, and an error event is fired on the Window object, with the well-defined message string: ResizeObserver loop completed with undelivered notifications."
       }
     ]
+  },
+  {
+    "date": "2026-12-11T16:30:01",
+    "draft_id": "20261211-775d2463",
+    "source_domain": "web.dev/learn",
+    "headline": "Preserve V8 streaming compilation for JavaScript modules using the .mjs extension",
+    "post_urn": "urn:li:share:7537191964614709248",
+    "chars": 2914,
+    "sources": [
+      {
+        "url": "https://web.dev/learn/performance/code-split-javascript",
+        "publication_date": null,
+        "claim": "Where V8 is concerned, you effectively opt out of streaming compilation when you ship JavaScript modules in production using the .js extension. If you use the .mjs extension for JavaScript modules, V8 can ensure that streaming compilation for module-based JavaScript code isn't broken."
+      }
+    ]
   }
 ]
