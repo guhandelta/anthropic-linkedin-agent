@@ -2053,5 +2053,49 @@
     "status": "drafted",
     "source": "web.dev/learn",
     "recorded_at": "2026-12-11"
+  },
+  {
+    "topic": "Transferable Objects Must Be Attached to the Data Payload to Avoid Silent Loss",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Transferable_objects"
+    ],
+    "technical_takeaway": "When transferring resources (such as ArrayBuffers, Streams, or MessagePorts) using structuredClone(value, { transfer }) or postMessage(message, transfer), always ensure the resource is attached to the data/message object graph. The transfer array acts purely as an instruction to move rather than clone ownership; listing an object in transfer without embedding it in the payload will detach and destroy access to the caller's copy while delivering nothing to the receiver.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-12"
+  },
+  {
+    "topic": "flushSync can unexpectedly force pending Suspense boundaries into fallbacks",
+    "source_urls": [
+      "https://react.dev/reference/react-dom/flushSync"
+    ],
+    "technical_takeaway": "While React typically preserves the existing UI during background transitions while new data loads, flushSync executes all enclosed state updates immediately. If a component suspends as a result of a flushSync call, React cannot wait concurrently for the data to resolve and is forced to synchronously re-show the nearest Suspense boundary's fallback.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-12"
+  },
+  {
+    "topic": "Height-dependent container queries require explicit 2D size containers",
+    "source_urls": [
+      "https://tailwindcss.com/blog/tailwindcss-v4-3"
+    ],
+    "technical_takeaway": "Standard container query containers (`container-type: inline-size`, like Tailwind's `@container`) only monitor the inline axis, preventing container query length units such as `cqb` (container query block size) and `cqh` (container query height) from resolving. When layout adaptations require querying height or using block-relative container units, an explicit 2D size container (`container-type: size`, enabled via `@container-size`) must be used so block dimensions are exposed to descendant queries.",
+    "kind": "upgrade",
+    "status": "suggested",
+    "source": "tailwindcss.com/blog",
+    "recorded_at": "2026-12-12"
+  },
+  {
+    "topic": "Why Transferable Objects Must Be Attached to Your Data Payload",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Transferable_objects"
+    ],
+    "technical_takeaway": "When transferring resources using postMessage(data, transfer) or structuredClone(value, { transfer }), always attach the transferable object directly to the message object graph. The transfer array instructs the engine to transfer ownership instead of cloning, but does not transmit data on its own; omitting the resource from the payload permanently detaches it from the caller while delivering nothing to the receiver.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-12"
   }
 ]

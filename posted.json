@@ -924,5 +924,20 @@
         "claim": "Where V8 is concerned, you effectively opt out of streaming compilation when you ship JavaScript modules in production using the .js extension. If you use the .mjs extension for JavaScript modules, V8 can ensure that streaming compilation for module-based JavaScript code isn't broken."
       }
     ]
+  },
+  {
+    "date": "2026-12-12T07:43:02",
+    "draft_id": "20261212-e82f43c8",
+    "source_domain": "developer.mozilla.org/en-US/docs/Web/API",
+    "headline": "Why Transferable Objects Must Be Attached to Your Data Payload",
+    "post_urn": "urn:li:share:7537421734984163328",
+    "chars": 2943,
+    "sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Transferable_objects",
+        "publication_date": "2025-09-18",
+        "claim": "For both postMessage() and structuredClone() , transferred resources have to be attached to the data object, otherwise they would not be available on the receiving end, because the transferable array only indicates how certain resources should be sent, but does not actually send them (although they would always be detached)."
+      }
+    ]
   }
 ]
