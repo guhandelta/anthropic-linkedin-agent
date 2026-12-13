@@ -2097,5 +2097,38 @@
     "status": "drafted",
     "source": "developer.mozilla.org/en-US/docs/Web/API",
     "recorded_at": "2026-12-12"
+  },
+  {
+    "topic": "Why preconnecting to font origins requires the crossorigin attribute",
+    "source_urls": [
+      "https://web.dev/learn/performance/resource-hints/"
+    ],
+    "technical_takeaway": "When preconnecting to a host serving CORS-dependent resources (such as web fonts hosted on fonts.gstatic.com), always add the crossorigin attribute to <link rel=\"preconnect\">. Without it, the browser initiates a non-CORS socket that cannot be reused by the font loader, forcing an entirely new TCP/TLS handshake when the font is downloaded.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-13"
+  },
+  {
+    "topic": "Defer uncontrolled form resets until async Transitions complete using requestFormReset",
+    "source_urls": [
+      "https://react.dev/reference/react-dom/requestFormReset"
+    ],
+    "technical_takeaway": "Call requestFormReset(form) inside an Action or startTransition to mirror React's automatic reset behavior for uncontrolled fields; React queues the reset until the transition finishes, warns in development if invoked outside an active Action/Transition, and throws an error if passed an unmanaged or non-form DOM element.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-13"
+  },
+  {
+    "topic": "Opt out of SSR cleanly with use(browser())",
+    "source_urls": [
+      "https://react.dev/blog/2026/09/09/react-19-3"
+    ],
+    "technical_takeaway": "In React 19.3, components that rely on browser-only APIs (such as localStorage or local device timezones) can call use(browser()) from react-dom inside a Suspense boundary. On the server, use(browser()) triggers Suspense so the server HTML cleanly renders the boundary's fallback; on the client, use(browser()) returns undefined and allows the component to hydrate and render normally without causing two-pass renders or hydration mismatch errors.",
+    "kind": "upgrade",
+    "status": "suggested",
+    "source": "react.dev/blog",
+    "recorded_at": "2026-12-13"
   }
 ]
