@@ -939,5 +939,20 @@
         "claim": "For both postMessage() and structuredClone() , transferred resources have to be attached to the data object, otherwise they would not be available on the receiving end, because the transferable array only indicates how certain resources should be sent, but does not actually send them (although they would always be detached)."
       }
     ]
+  },
+  {
+    "date": "2026-12-14T05:43:21",
+    "draft_id": "20261214-feda46b8",
+    "source_domain": "developer.mozilla.org/en-US/docs/Web/API",
+    "headline": "Screen Wake Locks Auto-Release on Tab Inactivity: How to Re-acquire Them",
+    "post_urn": "urn:li:share:7538116389971070976",
+    "chars": 2973,
+    "sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API",
+        "publication_date": "2026-11-12",
+        "claim": "Only active documents can acquire screen wake locks and previously acquired locks are automatically released when document becomes inactive. Therefore make sure to re-acquire screen wake lock if necessary when document becomes active (listen for visibilitychange event)."
+      }
+    ]
   }
 ]

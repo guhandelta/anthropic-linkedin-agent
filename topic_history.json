@@ -2130,5 +2130,49 @@
     "status": "suggested",
     "source": "react.dev/blog",
     "recorded_at": "2026-12-13"
+  },
+  {
+    "topic": "Screen wake locks auto-release when tabs become inactive",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API"
+    ],
+    "technical_takeaway": "The Screen Wake Lock API automatically releases any acquired WakeLockSentinel when the document becomes hidden or inactive (e.g., when the user switches tabs or minimizes the window). Because a released WakeLockSentinel cannot be re-used, web applications that need the screen to remain awake across sessions must listen to the 'visibilitychange' event and call 'navigator.wakeLock.request(\"screen\")' again when document.visibilityState transitions back to 'visible'.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-14"
+  },
+  {
+    "topic": "CDN-Cache-Control Overrides Rather Than Merges with Cache-Control",
+    "source_urls": [
+      "https://httpwg.org/specs/rfc9213.html"
+    ],
+    "technical_takeaway": "When defining targeted caching rules via CDN-Cache-Control (or vendor-specific targeted fields), duplicate every directive you still want enforced—such as must-revalidate, no-transform, or stale-while-revalidate—because the targeted cache ignores Cache-Control and Expires entirely rather than merging their directives.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "httpwg.org/specs",
+    "recorded_at": "2026-12-14"
+  },
+  {
+    "topic": "Scope Navigation Transition Checks to the Request, Not Tab-Wide State",
+    "source_urls": [
+      "https://portswigger.net/research/racing-past-https-first"
+    ],
+    "technical_takeaway": "Security interceptors handling browser navigations must check the transition type on the specific NavigationHandle rather than reading tab-wide state via GetController().GetPendingEntry(). In multi-frame documents, the controller pending entry is shared across frames; an iframe executing history.back() leaves a pending back/forward entry that can trick the interceptor into skipping an HTTPS upgrade for a concurrent top-level plain-HTTP navigation, while the navigation throttle evaluates the main request's own transition type and permits it without an interstitial warning.",
+    "kind": "bug_fix",
+    "status": "suggested",
+    "source": "portswigger.net/research",
+    "recorded_at": "2026-12-14"
+  },
+  {
+    "topic": "Screen Wake Locks Auto-Release on Tab Inactivity: How to Re-acquire Them",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API"
+    ],
+    "technical_takeaway": "The Screen Wake Lock API automatically releases any acquired WakeLockSentinel when the document becomes hidden or inactive (e.g., when the user switches tabs or minimizes the window). Because a released WakeLockSentinel cannot be re-used, web applications that need the screen to remain awake across sessions must listen to the 'visibilitychange' event and call 'navigator.wakeLock.request(\"screen\")' again when document.visibilityState transitions back to 'visible'.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-14"
   }
 ]
