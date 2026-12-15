@@ -2174,5 +2174,38 @@
     "status": "drafted",
     "source": "developer.mozilla.org/en-US/docs/Web/API",
     "recorded_at": "2026-12-14"
+  },
+  {
+    "topic": "Call PerformanceObserver.observe() per type when reading buffered entries",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver/observe"
+    ],
+    "technical_takeaway": "To capture entries recorded prior to observer creation across multiple metric types, do not pass an array to entryTypes with buffered: true. Instead, iterate through each target metric type and call observer.observe({ type, buffered: true }) individually, because the buffered flag is only valid when paired with a single type option.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-15"
+  },
+  {
+    "topic": "Why useFormStatus returns false when called in the same component as the form",
+    "source_urls": [
+      "https://react.dev/reference/react-dom/hooks/useFormStatus"
+    ],
+    "technical_takeaway": "To read submission status such as pending or data via useFormStatus, you must call the hook inside a distinct child component rendered within the <form>. Calling useFormStatus in the same component that renders the <form> will never report active submission because the hook only searches upward for an existing parent <form> context.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-15"
+  },
+  {
+    "topic": "Catch Misspelled Side-Effect Imports with noUncheckedSideEffectImports",
+    "source_urls": [
+      "https://devblogs.microsoft.com/typescript/announcing-typescript-5-6/"
+    ],
+    "technical_takeaway": "Enable \"noUncheckedSideEffectImports\": true in tsconfig.json so the TypeScript compiler emits an error whenever a side-effect import (e.g. import \"./setup\") cannot be resolved to an existing source file.",
+    "kind": "update",
+    "status": "suggested",
+    "source": "devblogs.microsoft.com/typescript",
+    "recorded_at": "2026-12-15"
   }
 ]
