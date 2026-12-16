@@ -2251,5 +2251,38 @@
     "status": "drafted",
     "source": "web.dev/learn",
     "recorded_at": "2026-12-16"
+  },
+  {
+    "topic": "Capturing historical performance metrics requires individual observe({ type, buffered: true }) calls",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver/observe"
+    ],
+    "technical_takeaway": "When monitoring web performance metrics that fire early in page lifecycle (such as navigation, paint, or largest-contentful-paint), you cannot retrieve past entries using the entryTypes array option because buffered is mutually exclusive with entryTypes. To capture past entries alongside future ones across multiple metric categories on a single PerformanceObserver instance, invoke observe({ type, buffered: true }) individually for each entry type.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-16"
+  },
+  {
+    "topic": "useFormStatus must be called from a child component of the form",
+    "source_urls": [
+      "https://react.dev/reference/react-dom/hooks/useFormStatus"
+    ],
+    "technical_takeaway": "useFormStatus functions like a Context subscriber that reads submission metadata strictly from an ancestor <form> provider. Because a component cannot consume Context emitted within its own JSX output, calling useFormStatus inside the component defining the <form> will never observe submission activity; the hook must be extracted into a separate child component (such as a nested SubmitButton) rendered inside the <form>.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-16"
+  },
+  {
+    "topic": "Why Parser-Blocking Scripts Stall on In-Flight CSS",
+    "source_urls": [
+      "https://web.dev/learn/performance/optimize-resource-loading"
+    ],
+    "technical_takeaway": "Avoid placing synchronous or inline <script> tags after render-blocking stylesheet links. Because synchronous scripts can query layout via APIs like element.getComputedStyle(), browsers pause script evaluation—and consequently the entire HTML parser—until preceding in-flight CSS resources are downloaded and parsed. Mark scripts with defer, async, or type=\"module\" to allow HTML parsing to proceed independently of stylesheet network delays.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-16"
   }
 ]
