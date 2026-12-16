@@ -2207,5 +2207,49 @@
     "status": "suggested",
     "source": "devblogs.microsoft.com/typescript",
     "recorded_at": "2026-12-15"
+  },
+  {
+    "topic": "Match the CORS mode on preload hints to avoid duplicate downloads",
+    "source_urls": [
+      "https://web.dev/learn/performance/resource-hints"
+    ],
+    "technical_takeaway": "When using <link rel=\"preload\"> for CORS resources such as web fonts, you must include the crossorigin attribute (and omit it for non-CORS resources). If the CORS mode of the preload hint does not match the mode of the subsequent consumer request, the browser fails to match the preloaded response and issues a redundant second download over the network.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-16"
+  },
+  {
+    "topic": "Why navigator.sendBeacon() Silently Drops Telemetry Above 64 KiB",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon"
+    ],
+    "technical_takeaway": "Unlike Fetch API calls that reject promises on failure, navigator.sendBeacon() silently fails by returning false when the browser cannot queue the request—most commonly when queued data exceeds the 64 KiB (65,536 bytes) limit. Telemetry and analytics pipelines should always check the boolean return value of sendBeacon() and either chunk payloads under 64 KiB or fall back to fetch() with keepalive: true for larger transfers and custom headers.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-16"
+  },
+  {
+    "topic": "Drive scroll-linked entrance animations using CSS animation-timeline: view() and animation-range",
+    "source_urls": [
+      "https://tympanus.net/codrops/2024/01/17/a-practical-introduction-to-scroll-driven-animations-with-css-scroll-and-view/"
+    ],
+    "technical_takeaway": "Instead of binding scroll listeners or polling IntersectionObserver in JavaScript to animate elements as they enter the screen, CSS Scroll-Driven Animations allow you to link an animation directly to an element's crossing of the scrollport using `animation-timeline: view()`. By combining this with `animation-range` (using viewport units or named timeline phases like `entry` and `cover`), the browser runs keyframe progressions entirely on the compositor thread, preventing main-thread scroll jank while mapping progress cleanly to exact viewport thresholds.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "tympanus.net/codrops",
+    "recorded_at": "2026-12-16"
+  },
+  {
+    "topic": "Match CORS Mode on Preload Hints to Prevent Duplicate Downloads",
+    "source_urls": [
+      "https://web.dev/learn/performance/resource-hints"
+    ],
+    "technical_takeaway": "When using <link rel=\"preload\"> for CORS resources such as web fonts, you must include the crossorigin attribute (and omit it for non-CORS resources). If the CORS mode of the preload hint does not match the mode of the subsequent consumer request, the browser fails to match the preloaded response and issues a redundant second download over the network.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-16"
   }
 ]

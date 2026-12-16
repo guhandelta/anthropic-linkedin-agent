@@ -954,5 +954,20 @@
         "claim": "Only active documents can acquire screen wake locks and previously acquired locks are automatically released when document becomes inactive. Therefore make sure to re-acquire screen wake lock if necessary when document becomes active (listen for visibilitychange event)."
       }
     ]
+  },
+  {
+    "date": "2026-12-16T07:29:46",
+    "draft_id": "20261216-043df00b",
+    "source_domain": "web.dev/learn",
+    "headline": "Match CORS Mode on Preload Hints to Prevent Duplicate Downloads",
+    "post_urn": "urn:li:share:7538867950154465280",
+    "chars": 2930,
+    "sources": [
+      {
+        "url": "https://web.dev/learn/performance/resource-hints",
+        "publication_date": "2023-11-01",
+        "claim": "Similarly to preconnect, the preload directive requires the crossorigin attribute if you are preloading a CORS resource—such as fonts. If you don't add the crossorigin attribute—or add it for non-CORS requests—then the resource is downloaded by the browser twice, wasting bandwidth that could have been better spent on other resources."
+      }
+    ]
   }
 ]
