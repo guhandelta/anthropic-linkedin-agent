@@ -2284,5 +2284,49 @@
     "status": "suggested",
     "source": "web.dev/learn",
     "recorded_at": "2026-12-16"
+  },
+  {
+    "topic": "Omit Content-Type Headers When Fetching With FormData",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest_API/Using_FormData_Objects"
+    ],
+    "technical_takeaway": "When sending a FormData instance in a fetch() or XMLHttpRequest request, do not set the Content-Type header. Omitting the header allows the browser to automatically set multipart/form-data along with the unique boundary parameter needed to delimit fields and files in the multipart body.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-17"
+  },
+  {
+    "topic": "Why useFormStatus Fails When Called Inside the Form Component",
+    "source_urls": [
+      "https://react.dev/reference/react-dom/hooks/useFormStatus"
+    ],
+    "technical_takeaway": "To read form submission states such as pending or data via useFormStatus, extract your submit button or inputs into a separate child component rendered inside the <form>; calling useFormStatus in the same component that renders the <form> will never receive its status.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-17"
+  },
+  {
+    "topic": "Replace scroll listeners with CSS animation-timeline view() and scroll()",
+    "source_urls": [
+      "https://tympanus.net/codrops/2024/01/17/a-practical-introduction-to-scroll-driven-animations-with-css-scroll-and-view/"
+    ],
+    "technical_takeaway": "Instead of throttling window scroll events or measuring getBoundingClientRect() inside requestAnimationFrame to animate elements on scroll, use CSS Scroll-Driven Animations. Set `animation-timeline: scroll()` to track scroll progress within an ancestor scroll container, or `animation-timeline: view()` to link animation playback directly to an element entering and exiting the scrollport. Precise animation start and end points can be tailored declaratively using `animation-range` without writing any JavaScript.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "tympanus.net/codrops",
+    "recorded_at": "2026-12-17"
+  },
+  {
+    "topic": "Omit Content-Type Headers When Fetching With FormData",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest_API/Using_FormData_Objects"
+    ],
+    "technical_takeaway": "When sending a FormData instance in a fetch() or XMLHttpRequest request, do not set the Content-Type header. Omitting the header allows the browser to automatically set multipart/form-data along with the unique boundary parameter needed to delimit fields and files in the multipart body.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-17"
   }
 ]

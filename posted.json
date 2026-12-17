@@ -969,5 +969,20 @@
         "claim": "Similarly to preconnect, the preload directive requires the crossorigin attribute if you are preloading a CORS resource—such as fonts. If you don't add the crossorigin attribute—or add it for non-CORS requests—then the resource is downloaded by the browser twice, wasting bandwidth that could have been better spent on other resources."
       }
     ]
+  },
+  {
+    "date": "2026-12-17T00:39:55",
+    "draft_id": "20261217-3fdf7648",
+    "source_domain": "developer.mozilla.org/en-US/docs/Web/API",
+    "headline": "Omit Content-Type Headers When Fetching With FormData",
+    "post_urn": "urn:li:share:7539127189716361216",
+    "chars": 2923,
+    "sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest_API/Using_FormData_Objects",
+        "date": "2025-06-24",
+        "claim": "When using FormData to submit POST requests using XMLHttpRequest or the Fetch API with the multipart/form-data content type (e.g., when uploading files and blobs to the server), do not explicitly set the Content-Type header on the request. Doing so will prevent the browser from being able to set the Content-Type header with the boundary expression it will use to delimit form fields in the request body."
+      }
+    ]
   }
 ]
