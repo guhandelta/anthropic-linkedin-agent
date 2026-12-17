@@ -2328,5 +2328,38 @@
     "status": "drafted",
     "source": "developer.mozilla.org/en-US/docs/Web/API",
     "recorded_at": "2026-12-17"
+  },
+  {
+    "topic": "Pass keepExistingData: true to avoid wiping files with createWritable()",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle/createWritable"
+    ],
+    "technical_takeaway": "When performing partial writes or seeking to modify existing files with the File System API, explicitly pass `{ keepExistingData: true }` to `fileHandle.createWritable()`. Because `keepExistingData` defaults to `false`, the browser writes to an empty temporary swap file by default and swaps it in when the stream closes, wiping out any unwritten original data.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-17"
+  },
+  {
+    "topic": "Enforce authorization at the data layer, not in proxy middleware",
+    "source_urls": [
+      "https://nextjs.org/blog/december-2026-security-release"
+    ],
+    "technical_takeaway": "Do not treat Next.js middleware (proxy) as an authorization boundary. Because routing transforms, URL normalizations, and parameter handling can allow requests to bypass middleware execution, access control checks must be enforced directly at the data layer—inside Server Components, Server Actions, Route Handlers, or a dedicated Data Access Layer (DAL).",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "nextjs.org/blog",
+    "recorded_at": "2026-12-17"
+  },
+  {
+    "topic": "Evaluate compound agent terminal commands with most-restrictive precedence",
+    "source_urls": [
+      "https://v0.dev/docs/terminal-commands"
+    ],
+    "technical_takeaway": "When enforcing security boundaries on agentic shell executions, evaluate chained or compound commands at the subcommand level and enforce the most restrictive verdict in strict order (deny, ask, unmatched, then allow) to prevent an allowed command from masking an unvetted or restricted command.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "v0.dev/docs",
+    "recorded_at": "2026-12-17"
   }
 ]
