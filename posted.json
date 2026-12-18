@@ -984,5 +984,20 @@
         "claim": "When using FormData to submit POST requests using XMLHttpRequest or the Fetch API with the multipart/form-data content type (e.g., when uploading files and blobs to the server), do not explicitly set the Content-Type header on the request. Doing so will prevent the browser from being able to set the Content-Type header with the boundary expression it will use to delimit form fields in the request body."
       }
     ]
+  },
+  {
+    "date": "2026-12-18T06:01:08",
+    "draft_id": "20261218-df323cca",
+    "source_domain": "developer.mozilla.org/en-US/docs/Web/API",
+    "headline": "Use Element.setHTMLUnsafe() to dynamically parse declarative shadow roots",
+    "post_urn": "urn:li:share:7539570420342120448",
+    "chars": 2873,
+    "sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTMLUnsafe",
+        "publication_date": "2026-12-03",
+        "claim": "Unlike with Element.innerHTML , declarative shadow roots in the input will be parsed into the DOM. If the string of HTML defines more than one declarative shadow root in a particular shadow host then only the first ShadowRoot is created — subsequent declarations are parsed as <template> elements within that shadow root."
+      }
+    ]
   }
 ]

@@ -2361,5 +2361,49 @@
     "status": "suggested",
     "source": "v0.dev/docs",
     "recorded_at": "2026-12-17"
+  },
+  {
+    "topic": "Use Element.setHTMLUnsafe() to dynamically parse declarative shadow roots",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTMLUnsafe"
+    ],
+    "technical_takeaway": "When injecting HTML markup containing declarative shadow roots (<template shadowrootmode=\"...\">), do not use Element.innerHTML; it leaves them as inert light-DOM template elements. Instead, use Element.setHTMLUnsafe(), which natively parses and attaches declarative shadow roots to their host element (note that if multiple declarative roots are defined for the same host, only the first is created and subsequent ones are left as template elements).",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-18"
+  },
+  {
+    "topic": "Speculation Rules Prefetch into Memory Cache Instead of HTTP Cache",
+    "source_urls": [
+      "https://web.dev/learn/performance/prefetching-prerendering-precaching"
+    ],
+    "technical_takeaway": "When prefetching pages or resources for future navigations in Chromium browsers, prefer the Speculation Rules API (<script type=\"speculationrules\">) over traditional <link rel=\"prefetch\"> tags. While <link rel=\"prefetch\"> fetches resources into the browser's HTTP cache (often backed by disk), speculation rules hold prefetched resources directly in memory cache, enabling faster retrieval at navigation time and avoiding known duplicate-request issues associated with prefetching documents across origins.",
+    "kind": "upgrade",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-18"
+  },
+  {
+    "topic": "Preflight Agent Fallback Chains with hermes fallback check --live",
+    "source_urls": [
+      "https://aiprofitboardroom.com/blog/hermes-agent-fallback-model/"
+    ],
+    "technical_takeaway": "Hermes Agent v0.23.2 introduced the `hermes fallback check` utility, which validates configured backup providers and credential resolutions in `fallback_providers` without starting a session. Running `hermes fallback check --live` sends small concurrent requests across each fallback provider to detect authentication failures, model mismatches, and timeouts in advance, and supporting `--json` allows automated preflight checks in scheduled health-check jobs.",
+    "kind": "upgrade",
+    "status": "suggested",
+    "source": "aiprofitboardroom.com/blog",
+    "recorded_at": "2026-12-18"
+  },
+  {
+    "topic": "Use Element.setHTMLUnsafe() to dynamically parse declarative shadow roots",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTMLUnsafe"
+    ],
+    "technical_takeaway": "When injecting HTML markup containing declarative shadow roots (<template shadowrootmode=\"...\">), do not use Element.innerHTML; it leaves them as inert light-DOM template elements. Instead, use Element.setHTMLUnsafe(), which natively parses and attaches declarative shadow roots to their host element (note that if multiple declarative roots are defined for the same host, only the first is created and subsequent ones are left as template elements). Verify this in tests by asserting host.shadowRoot is not null and checking that no unparsed template tags remain.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-18"
   }
 ]
