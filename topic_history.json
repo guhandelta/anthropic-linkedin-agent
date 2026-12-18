@@ -2405,5 +2405,38 @@
     "status": "drafted",
     "source": "developer.mozilla.org/en-US/docs/Web/API",
     "recorded_at": "2026-12-18"
+  },
+  {
+    "topic": "PerformanceObserver buffered entries require individual type calls instead of entryTypes",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver/observe"
+    ],
+    "technical_takeaway": "When capturing past performance entries (such as LCP, paint, or navigation metrics) via a PerformanceObserver, the buffered flag cannot be combined with an entryTypes array; it must only be used with the type option. To monitor multiple buffered metrics using the same observer instance, invoke observer.observe({ type, buffered: true }) sequentially for each entry type rather than passing an array to entryTypes.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-18"
+  },
+  {
+    "topic": "Cancel in-flight server work when rendering finishes with cacheSignal",
+    "source_urls": [
+      "https://react.dev/reference/react/cacheSignal"
+    ],
+    "technical_takeaway": "Call cacheSignal() inside a React Server Component during rendering to obtain an AbortSignal that automatically fires an abort event when React finishes rendering (whether the render completes successfully, aborts, or fails). Pass this signal into fetch() or database drivers to terminate redundant background tasks, and check signal.aborted on caught errors to distinguish normal render-completion cancellation from real failures. Note that cacheSignal() returns null if called outside of active rendering.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-18"
+  },
+  {
+    "topic": "Eliminate font-swap layout shifts with font-display: optional",
+    "source_urls": [
+      "https://web.dev/learn/performance/optimize-web-fonts"
+    ],
+    "technical_takeaway": "Unlike font-display values like swap or fallback that swap in fonts mid-pageview, font-display: optional gives web fonts a strict 100 ms window to download. If the font exceeds that duration, the browser commits to the fallback typeface for the remainder of the current navigation to prevent visual shifts, while continuing the font download in the background to ensure subsequent navigations render the custom font immediately from cache.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-18"
   }
 ]
