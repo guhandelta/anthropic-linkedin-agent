@@ -101,22 +101,29 @@ jobs:
         run: pip install -r requirements.txt
 
       # Step 5: Install Playwright and Chromium browser binary for LinkedIn group posting.
-      # Only groups-check needs it: runs here post to the feed only (POST_TO_GROUPS is "false"),
-      # and this ~200 MB apt download is the step most likely to fail on a runner network blip.
+      # Retries up to 3 times to survive transient GitHub runner apt/CDN network blips.
       - name: Install Playwright & Chromium
-        if: inputs.run_mode == 'groups-check'
-        run: playwright install --with-deps chromium
+        if: github.event_name == 'schedule' || inputs.run_mode == 'publish' || inputs.run_mode == 'direct' || inputs.run_mode == 'groups-check'
+        run: |
+          for attempt in 1 2 3; do
+            playwright install --with-deps chromium && exit 0
+            echo "Playwright install attempt $attempt failed; retrying..." >&2
+            sleep $((attempt * 5))
+          done
+          exit 1
 
-      # Step 5b: Verify LINKEDIN_ACCESS_TOKEN live BEFORE spending time drafting & rendering
-      - name: Preflight LinkedIn API Token
+      # Step 5b: Verify LINKEDIN_ACCESS_TOKEN and LI_AT group session live BEFORE drafting & rendering
+      - name: Preflight LinkedIn API Token & Groups
         id: preflight
         if: github.event_name == 'schedule' || inputs.run_mode == 'publish' || inputs.run_mode == 'direct'
         env:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LI_AT: ${{ secrets.LI_AT }}
+          POST_TO_GROUPS: "true"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           NO_BROWSER: "1"
-        run: python ensure_token.py --no-refresh --skip-groups
+        run: python ensure_token.py --no-refresh
 
       # Step 6: Execute the autonomous agent pipeline
       - name: Run LinkedIn Agent
@@ -135,8 +142,7 @@ jobs:
           RUN_MODE: ${{ inputs.run_mode }}
           POST_TEXT: ${{ inputs.post_text }}
           PYTHONUNBUFFERED: "1"         # log lines with their real times
-          # LinkedIn logs the owner out when LI_AT is used from a GitHub server, so groups are skipped here.
-          POST_TO_GROUPS: "false"
+          POST_TO_GROUPS: "true"
           # The three waits must fit the job's 350-minute timeout with time left for the work.
           TELEGRAM_TOPIC_WAIT_MINUTES: "60"
           TELEGRAM_TEXT_WAIT_MINUTES: "120"

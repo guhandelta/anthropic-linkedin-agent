@@ -252,9 +252,10 @@ def test_preflight_groups_interactive_refresh_recovers(monkeypatch):
 def test_workflow_and_scripts_wire_preflight_cleanly():
     wf = (ROOT / ".github/workflows/daily-post.yml").read_text()
     assert "id: preflight" in wf
-    assert "python ensure_token.py --no-refresh --skip-groups" in wf
+    assert "python ensure_token.py --no-refresh" in wf
     assert "steps.preflight.outcome != 'failure'" in wf
-    assert 'POST_TO_GROUPS: "false"' in wf
+    assert 'POST_TO_GROUPS: "true"' in wf
+    assert "LI_AT: ${{ secrets.LI_AT }}" in wf
 
     run_sh = (ROOT / "run.sh").read_text()
     assert "ensure_token.py" in run_sh

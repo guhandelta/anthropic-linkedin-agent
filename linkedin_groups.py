@@ -43,6 +43,12 @@ def get_browser_context(playwright_instance, headless: bool = True):
         user_data_dir=str(PROFILE_DIR),
         headless=headless,
         viewport={"width": 1280, "height": 900},
+        locale="en-US",
+        user_agent=(
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/131.0.0.0 Safari/537.36"
+        ),
         args=[
             "--disable-blink-features=AutomationControlled",
             "--no-sandbox",

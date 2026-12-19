@@ -237,7 +237,8 @@ def test_groups_are_skipped_when_switched_off(monkeypatch):
     assert "switched off" in tg._call.call_args.kwargs["text"]
 
 
-def test_workflow_switches_group_posting_off():
+def test_workflow_enables_group_posting():
     from pathlib import Path
     text = (Path(lg.__file__).parent / ".github/workflows/daily-post.yml").read_text()
-    assert 'POST_TO_GROUPS: "false"' in text
+    assert 'POST_TO_GROUPS: "true"' in text
+    assert "playwright install --with-deps chromium" in text

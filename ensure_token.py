@@ -404,10 +404,15 @@ def run_preflight(
         notify_telegram(warn_msg)
         return 0
 
+    fix_hint = (
+        "Fix on GitHub Actions: update the `LI_AT` repository secret with a fresh LinkedIn `li_at` cookie."
+        if os.getenv("GITHUB_ACTIONS")
+        else "Fix on Mac: run `./.venv/bin/python linkedin_groups.py --login`."
+    )
     err_msg = (
         "⛔ Preflight stopped BEFORE generating your post & infographic: "
         f"LinkedIn Groups session is not working ({outcome.get('detail')}).\n"
-        "Fix on Mac: run `./.venv/bin/python linkedin_groups.py --login`.\n"
+        f"{fix_hint}\n"
         "Or run with `POST_TO_GROUPS=false` / `ALLOW_WALL_ONLY_FALLBACK=1` to post to your wall only."
     )
     print(err_msg)
