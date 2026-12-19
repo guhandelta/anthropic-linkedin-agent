@@ -405,7 +405,8 @@ def run_preflight(
         return 0
 
     fix_hint = (
-        "Fix on GitHub Actions: update the `LI_AT` repository secret with a fresh LinkedIn `li_at` cookie."
+        "Fix on GitHub Actions: run `./.venv/bin/python scripts/sync_li_at.py` on your Mac "
+        "to refresh & sync the `LI_AT` secret automatically."
         if os.getenv("GITHUB_ACTIONS")
         else "Fix on Mac: run `./.venv/bin/python linkedin_groups.py --login`."
     )
