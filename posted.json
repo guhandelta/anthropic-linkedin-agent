@@ -999,5 +999,20 @@
         "claim": "Unlike with Element.innerHTML , declarative shadow roots in the input will be parsed into the DOM. If the string of HTML defines more than one declarative shadow root in a particular shadow host then only the first ShadowRoot is created — subsequent declarations are parsed as <template> elements within that shadow root."
       }
     ]
+  },
+  {
+    "date": "2026-12-19T04:59:01",
+    "draft_id": "20261219-f9facc06",
+    "source_domain": "developer.mozilla.org/en-US/docs/Web/API",
+    "headline": "Why PerformanceObserver.observe() Rejects buffered: true with entryTypes",
+    "post_urn": "urn:li:share:7539917171829940224",
+    "chars": 2957,
+    "sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver/observe",
+        "publication_date": "2025-06-23",
+        "claim": "A boolean flag to indicate whether buffered entries should be queued into the observer's buffer. Must be used only with the type option."
+      }
+    ]
   }
 ]
