@@ -2482,5 +2482,49 @@
     "status": "drafted",
     "source": "developer.mozilla.org/en-US/docs/Web/API",
     "recorded_at": "2026-12-19"
+  },
+  {
+    "topic": "Synchronize Canvas Video Processing Using HTMLVideoElement.requestVideoFrameCallback() Instead of requestAnimationFrame()",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/requestVideoFrameCallback"
+    ],
+    "technical_takeaway": "Use video.requestVideoFrameCallback(callback) instead of requestAnimationFrame() when sampling or rendering video frames onto a canvas. The callback executes at the lower of the video's native frame rate and the display refresh rate (e.g., 25Hz for a 25fps stream on a 60Hz screen) and passes frame metadata like presentedFrames and mediaTime to monitor decoding throughput and missed frames.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-20"
+  },
+  {
+    "topic": "Scope Popover Layout Styles to :popover-open to Avoid Breaking display: none",
+    "source_urls": [
+      "https://web.dev/learn/css/popover-and-dialog"
+    ],
+    "technical_takeaway": "The browser User Agent stylesheet keeps popover elements hidden by default using display: none. Applying display properties directly to the container or attribute selector (e.g., [popover] { display: grid; }) overrides display: none and causes all popovers to become immediately visible on page load. To format popover contents with Grid or Flexbox, scope the display declaration to the :popover-open pseudo-class (e.g., [popover]:popover-open { display: grid; }) so layout rules apply only when the popover is active.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-20"
+  },
+  {
+    "topic": "Why external store mutations downgrade React Transitions to blocking updates",
+    "source_urls": [
+      "https://react.dev/reference/react/useSyncExternalStore"
+    ],
+    "technical_takeaway": "During a non-blocking Transition update, React calls getSnapshot a second time immediately before committing changes to the DOM; if the external store was mutated mid-render, React discards the concurrent work and restarts the render from scratch as a synchronous, blocking update to ensure UI consistency.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-20"
+  },
+  {
+    "topic": "Stop Using requestAnimationFrame for Video Canvas Rendering",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/requestVideoFrameCallback"
+    ],
+    "technical_takeaway": "Use HTMLVideoElement.requestVideoFrameCallback() to sample video frames onto a canvas, optimizing CPU usage by syncing to the lower of the video frame rate and display refresh rate, but account for potential main-thread v-sync delays.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-20"
   }
 ]

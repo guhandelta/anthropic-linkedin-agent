@@ -1014,5 +1014,20 @@
         "claim": "A boolean flag to indicate whether buffered entries should be queued into the observer's buffer. Must be used only with the type option."
       }
     ]
+  },
+  {
+    "date": "2026-12-20T14:56:55",
+    "draft_id": "20261220-4509ab19",
+    "source_domain": "developer.mozilla.org/en-US/docs/Web/API",
+    "headline": "Stop Using requestAnimationFrame for Video Canvas Rendering",
+    "post_urn": "urn:li:share:7540429903213535232",
+    "chars": 2921,
+    "sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/requestVideoFrameCallback",
+        "date": "2026-11-09",
+        "claim": "requestVideoFrameCallback() tries to match the video frame rate. More specifically, the callback will run at the lower of the video frame rate and the browser paint refresh rate."
+      }
+    ]
   }
 ]
