@@ -44,13 +44,18 @@ def find_gh_binary() -> str | None:
 
 
 def check_gh_ready(gh_bin: str | None = None) -> tuple[bool, str]:
-    """Verify that `gh` is installed and signed in."""
+    """Verify that `gh` is installed and the ACTIVE account is authenticated.
+
+    Uses `gh api user --jq .login` rather than `gh auth status`, because `gh auth status`
+    exits 1 whenever any *inactive* secondary account in the keyring has an expired token,
+    even if the active account works fine.
+    """
     gh = gh_bin or find_gh_binary()
     if not gh:
         return False, "GitHub CLI (`gh`) not found. Install it with: brew install gh"
     try:
         res = subprocess.run(
-            [gh, "auth", "status"],
+            [gh, "api", "user", "--jq", ".login"],
             cwd=ROOT,
             capture_output=True,
             text=True,
@@ -58,10 +63,10 @@ def check_gh_ready(gh_bin: str | None = None) -> tuple[bool, str]:
             check=False,
         )
     except Exception as exc:
-        return False, f"Failed to run `gh auth status`: {exc}"
-    if res.returncode != 0:
+        return False, f"Failed to run `gh api user`: {exc}"
+    if res.returncode != 0 or not (res.stdout or "").strip():
         detail = (res.stderr or res.stdout or "").strip()
-        return False, f"GitHub CLI is not authenticated ({detail}). Run: gh auth login"
+        return False, f"GitHub CLI active account is not authenticated ({detail}). Run: gh auth login"
     return True, gh
 
 
@@ -195,10 +200,16 @@ def sync(
             linkedin_groups.login_interactive()
             ok, li_at, detail = extract_li_at_from_profile(headless=True)
         if not ok or not li_at:
-            print(
+            msg = (
                 f"❌ Could not extract a valid `li_at` cookie ({detail}).\n"
-                "   Run `./.venv/bin/python scripts/sync_li_at.py` in your terminal to sign in."
+                "   Run `./.venv/bin/python scripts/sync_li_at.py` in your Mac terminal to sign in."
             )
+            print(msg)
+            if no_login:
+                ensure_token.notify_telegram(
+                    "⚠️ Mac LI_AT auto-sync could not refresh GitHub's `LI_AT` secret "
+                    f"({detail}). Run `./.venv/bin/python scripts/sync_li_at.py` on your Mac once."
+                )
             return 2
 
     print(f"✅ Extracted fresh `li_at` cookie from browser_profile: {mask_secret(li_at)}")

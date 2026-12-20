@@ -109,6 +109,22 @@ def test_sync_recovers_via_interactive_login_when_session_expired(monkeypatch):
 
 
 def test_sync_fails_fast_when_expired_and_no_login(monkeypatch):
+    alerts = []
     monkeypatch.setattr(sync_mod, "check_gh_ready", lambda: (True, "/opt/homebrew/bin/gh"))
     monkeypatch.setattr(sync_mod, "extract_li_at_from_profile", lambda headless=True: (False, None, "expired"))
+    monkeypatch.setattr(sync_mod.ensure_token, "notify_telegram", lambda msg: alerts.append(msg))
     assert sync_mod.sync(no_login=True) == 2
+    assert alerts and "auto-sync" in alerts[0]
+
+
+def test_check_gh_ready_uses_active_account_api(monkeypatch):
+    seen = {}
+
+    def fake_run(cmd, **kw):
+        seen["cmd"] = cmd
+        return SimpleNamespace(returncode=0, stdout="guhandelta\n", stderr="")
+
+    monkeypatch.setattr(sync_mod.subprocess, "run", fake_run)
+    ok, gh = sync_mod.check_gh_ready("/opt/homebrew/bin/gh")
+    assert ok is True and gh == "/opt/homebrew/bin/gh"
+    assert seen["cmd"] == ["/opt/homebrew/bin/gh", "api", "user", "--jq", ".login"]
