@@ -2647,5 +2647,38 @@
     "status": "drafted",
     "source": "developer.mozilla.org/en-US/docs/Web/API",
     "recorded_at": "2026-12-23"
+  },
+  {
+    "topic": "Call MessagePort.start() When Using addEventListener",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/MessagePort/start"
+    ],
+    "technical_takeaway": "Unlike standard DOM event targets, a MessagePort buffers incoming messages until its port message queue is explicitly opened. Setting the port.onmessage handler implicitly opens this queue and begins message dispatch, but registering a listener via port.addEventListener('message', ...) does not; you must explicitly invoke port.start() to begin receiving messages.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-23"
+  },
+  {
+    "topic": "Why Placing MP4 First in <video> Sources Disables Modern Codecs",
+    "source_urls": [
+      "https://web.dev/learn/performance/video-performance"
+    ],
+    "technical_takeaway": "Unlike server-side content negotiation, HTML <video> source selection is first-match rather than best-match. The browser evaluates child <source> elements sequentially from top to bottom and commits to the first MIME type and codec it can play. Because nearly all modern browsers support H.264 MP4, listing an MP4 <source> before WebM (VP9 or AV1) forces capable browsers to download the larger MP4 file and ignore smaller, more modern streams. To minimize bandwidth and prevent Largest Contentful Paint (LCP) regressions, always order <source> elements from most efficient/modern (e.g., AV1, VP9) down to legacy fallbacks (H.264 MP4).",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-23"
+  },
+  {
+    "topic": "Why CDN-Cache-Control Ignores Cache-Control Directives Entirely",
+    "source_urls": [
+      "https://httpwg.org/specs/rfc9213.html"
+    ],
+    "technical_takeaway": "When specifying targeted cache policies using headers like CDN-Cache-Control (RFC 9213), do not rely on standard Cache-Control headers to supply fallback constraints like must-revalidate, private, or no-store. Caches implementing RFC 9213 select the first valid matching header from their target list and must completely ignore Cache-Control and Expires for their caching decisions, meaning all required policy directives must be explicitly restated in the targeted header.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "httpwg.org/specs",
+    "recorded_at": "2026-12-23"
   }
 ]
