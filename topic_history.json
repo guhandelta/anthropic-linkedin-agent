@@ -2570,5 +2570,38 @@
     "status": "drafted",
     "source": "developer.mozilla.org/en-US/docs/Web/API",
     "recorded_at": "2026-12-23"
+  },
+  {
+    "topic": "Order <source> elements by query specificity in <picture> to prevent early-match shadowing",
+    "source_urls": [
+      "https://web.dev/learn/images/prescriptive/"
+    ],
+    "technical_takeaway": "When defining art-directed responsive images with <picture>, the browser picks the first <source> whose media query matches and ignores the rest. If using min-width media queries, order sources from largest to smallest; if using max-width queries, order them from smallest to largest. Otherwise, a broad query encountered early in the tree will prematurely match and starve narrower, more tailored breakpoints. Always place the fallback <img> last.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-23"
+  },
+  {
+    "topic": "Check navigator.sendBeacon()'s boolean return value to prevent silent telemetry loss",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon"
+    ],
+    "technical_takeaway": "Unlike standard fetch or XHR calls, navigator.sendBeacon() enforces a strict queued data limit of 64 KiB (65,536 bytes) and does not throw an exception when this limit is exceeded or the queue is full. Instead, it silently fails and returns false. Telemetry and unload handlers must inspect the boolean return value to detect dropped requests, falling back to fetch() with keepalive: true or trimming payload sizes when false is returned.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-23"
+  },
+  {
+    "topic": "Wire workflow automation without AI first to isolate logic from model failures",
+    "source_urls": [
+      "https://aiprofitboardroom.com/blog/how-to-learn-ai-marketing-automation/"
+    ],
+    "technical_takeaway": "When engineering an AI automation workflow, construct and test the deterministic pipeline (triggers, filters, mappings, and downstream actions) end-to-end without AI first. Once data flows cleanly across system boundaries, add exactly one AI step at a time to keep logic and connectivity failures cleanly decoupled from prompt drift or model hallucinations.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "aiprofitboardroom.com/blog",
+    "recorded_at": "2026-12-23"
   }
 ]
