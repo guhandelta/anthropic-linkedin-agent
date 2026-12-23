@@ -72,6 +72,7 @@ from infographic import (ICON_NAMES, design_quality_checks, extract_svg, finaliz
                          render_svg, render_svg_to_gif, svg_checks)
 from layout_check import layout_issues
 from linkedin import LinkedInClient
+import group_queue
 from linkedin_groups import post_to_groups
 from telegram_review import TelegramReviewer, get_status
 from quality import (canonical_url, duplicate_topic, fetch_source_page, load_history, quote_in_page,
@@ -1995,6 +1996,22 @@ def publish_to_linkedin_and_groups(
                 tg._call("sendMessage", chat_id=tg.chat_id, reply_to_message_id=message_id,
                          text="ℹ️ Posted to your feed. Group posting is switched off on GitHub for now, "
                               "because LinkedIn logs you out when your cookie is used there.")
+            except Exception:
+                pass
+        target_groups = []
+    if target_groups and group_queue.groups_via_mac():
+        # The li_at cookie must never be used from GitHub (LinkedIn then logs the Mac out too), so
+        # leave a note for the Mac, which posts to the groups with its own signed-in browser.
+        try:
+            group_queue.enqueue(post, image_path, target_groups, post_urn=post_urn)
+            note = (f"📮 Posted to your feed. Your Mac will post it to {len(target_groups)} LinkedIn "
+                    "groups within about 10 minutes of being awake.")
+        except Exception as e:  # noqa: BLE001 - the feed post is already live
+            note = f"⚠️ Posted to your feed, but the group posts could not be handed to your Mac: {e}"
+        print(note)
+        if tg and message_id:
+            try:
+                tg._call("sendMessage", chat_id=tg.chat_id, reply_to_message_id=message_id, text=note)
             except Exception:
                 pass
         target_groups = []

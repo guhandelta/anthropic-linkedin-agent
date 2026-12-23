@@ -347,8 +347,8 @@ def post_to_groups(
             reason = page_block_reason(page) or "LinkedIn's feed did not load as a signed-in page"
             msg = (
                 f"LinkedIn did not accept the group-posting session: {reason}. Page: {seen}. "
-                "On GitHub Actions, replace the LI_AT secret with a fresh cookie; "
-                "on the Mac, run: python linkedin_groups.py --login"
+                "Group posts must run on your Mac (LinkedIn cancels an LI_AT cookie that is also "
+                "used from GitHub). On the Mac, run: ./.venv/bin/python linkedin_groups.py --login"
             )
             print(f"❌ {msg}")
             if progress_callback:
