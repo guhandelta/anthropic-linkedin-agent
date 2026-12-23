@@ -2526,5 +2526,49 @@
     "status": "drafted",
     "source": "developer.mozilla.org/en-US/docs/Web/API",
     "recorded_at": "2026-12-20"
+  },
+  {
+    "topic": "Why <link rel=\"stylesheet\"> requires precedence to hoist and suspend in React",
+    "source_urls": [
+      "https://react.dev/reference/react-dom/components/link"
+    ],
+    "technical_takeaway": "When rendering `<link rel=\"stylesheet\">` inside React components, always specify a `precedence` prop (e.g., precedence=\"default\"). Without `precedence`—or if you supply `onLoad`, `onError`, or `disabled`—React disables its stylesheet management, omitting deduplication, refusing to hoist the tag to `<head>`, and failing to suspend component rendering during stylesheet download.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-23"
+  },
+  {
+    "topic": "Replace sendBeacon With fetch({ keepalive: true }) for End-of-Session Requests",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Request/keepalive"
+    ],
+    "technical_takeaway": "When sending analytics or session teardown payloads during page unload, configure `fetch(url, { keepalive: true, ... })` instead of relying on `navigator.sendBeacon()`. Unlike `sendBeacon()`, which restricts transmissions to POST requests and drops access to server responses, `fetch()` with `keepalive: true` supports arbitrary HTTP methods, custom headers, and Promise resolution while preventing the browser from aborting the request upon navigation or tab closure (subject to the 64 KiB quota and non-streaming body constraint).",
+    "kind": "upgrade",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-23"
+  },
+  {
+    "topic": "Use inputmode=\"numeric\" instead of type=\"number\" for non-incremental numeric inputs",
+    "source_urls": [
+      "https://web.dev/learn/forms/attributes"
+    ],
+    "technical_takeaway": "Avoid using `<input type=\"number\">` for identifiers such as account numbers, payment cards, or telephone numbers because browsers render stepper arrows (spin buttons) and alter native input parsing and validation. Instead, use `inputmode=\"numeric\"` on standard inputs (or `type=\"tel\"` for phone numbers) to summon a mobile numeric keypad without changing the element's UI, validation rules, or string handling.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-23"
+  },
+  {
+    "topic": "Replace sendBeacon With fetch({ keepalive: true }) for End-of-Session Requests",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Request/keepalive"
+    ],
+    "technical_takeaway": "When sending analytics or session teardown payloads during page unload, configure fetch with keepalive: true instead of navigator.sendBeacon(). It supports arbitrary HTTP methods, custom headers, and Promise resolution, but must be configured at initialization as a read-only Request property.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-23"
   }
 ]
