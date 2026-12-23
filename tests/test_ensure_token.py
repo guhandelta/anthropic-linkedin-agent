@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 import subprocess
 import time
 from pathlib import Path
@@ -175,10 +177,12 @@ def test_preflight_network_error_fallback_and_strict_mode(monkeypatch):
     assert et.run_preflight(no_refresh=True, skip_groups=True) == 1
 
 
-def test_preflight_groups_failure_blocks_before_generation(monkeypatch):
+def test_preflight_groups_failure_blocks_only_when_groups_are_required(monkeypatch):
     alerts = []
     monkeypatch.setenv("LINKEDIN_ACCESS_TOKEN", "good")
     monkeypatch.setenv("POST_TO_GROUPS", "true")
+    monkeypatch.setenv("REQUIRE_GROUPS", "1")
+    monkeypatch.delenv("GROUPS_VIA_MAC", raising=False)
     monkeypatch.setenv("NO_BROWSER", "1")
     monkeypatch.delenv("ALLOW_WALL_ONLY_FALLBACK", raising=False)
     monkeypatch.setattr(et, "load_dotenv", lambda *a, **kw: None)
@@ -255,7 +259,9 @@ def test_workflow_and_scripts_wire_preflight_cleanly():
     assert "python ensure_token.py --no-refresh" in wf
     assert "steps.preflight.outcome != 'failure'" in wf
     assert 'POST_TO_GROUPS: "true"' in wf
-    assert "LI_AT: ${{ secrets.LI_AT }}" in wf
+    # The li_at cookie must never reach GitHub: LinkedIn then logs the Mac out too
+    assert "LI_AT" not in wf
+    assert 'GROUPS_VIA_MAC: "1"' in wf
 
     run_sh = (ROOT / "run.sh").read_text()
     assert "ensure_token.py" in run_sh
@@ -333,3 +339,34 @@ def test_listen_callbacks_all_guarded_by_preflight():
     src = (ROOT / "agent.py").read_text()
     listen_section = src[src.index("elif args.listen:"):]
     assert listen_section.count("preflight_auth_or_notify(") >= 6
+
+
+def _failing_groups(monkeypatch, alerts):
+    monkeypatch.setenv("LINKEDIN_ACCESS_TOKEN", "good")
+    monkeypatch.setenv("POST_TO_GROUPS", "true")
+    monkeypatch.setenv("NO_BROWSER", "1")
+    for key in ("ALLOW_WALL_ONLY_FALLBACK", "REQUIRE_GROUPS", "GROUPS_VIA_MAC"):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setattr(et, "load_dotenv", lambda *a, **kw: None)
+    monkeypatch.setattr(et, "verify_linkedin_token", lambda tok: ("ok", "Guha"))
+    monkeypatch.setattr(et, "load_target_groups", lambda: ["https://www.linkedin.com/groups/1/"])
+    monkeypatch.setattr(et, "check_groups_session",
+                        lambda groups: {"ok": False, "detail": "LinkedIn kept redirecting the feed"})
+    monkeypatch.setattr(et, "notify_telegram", lambda msg: alerts.append(msg))
+
+
+def test_broken_group_session_never_blocks_the_wall_post(monkeypatch):
+    alerts = []
+    _failing_groups(monkeypatch, alerts)
+    assert et.run_preflight(no_refresh=True, skip_groups=False) == 0
+    assert alerts and "wall-only" in alerts[0] and "linkedin_groups.py --login" in alerts[0]
+    assert "sync_li_at" not in alerts[0]
+
+
+def test_groups_via_mac_skips_the_group_session_check(monkeypatch):
+    alerts = []
+    _failing_groups(monkeypatch, alerts)
+    monkeypatch.setenv("GROUPS_VIA_MAC", "1")
+    monkeypatch.setattr(et, "check_groups_session", lambda groups: pytest.fail("must not open LinkedIn"))
+    assert et.run_preflight(no_refresh=True, skip_groups=False) == 0
+    assert alerts == []

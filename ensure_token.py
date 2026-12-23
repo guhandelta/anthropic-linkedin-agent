@@ -15,8 +15,9 @@ Checks performed:
        without posting anything.
      - On a local interactive terminal, launches `linkedin_groups.py --login` to refresh
        the session and re-verifies.
-     - On headless/LaunchAgent runs, fails fast (or continues wall-only if
-       `ALLOW_WALL_ONLY_FALLBACK=1` / `--allow-wall-only`) and alerts Telegram.
+     - On headless/LaunchAgent runs, alerts Telegram and continues wall-only (a broken
+       group session never stops the wall post unless `REQUIRE_GROUPS=1`).
+     - Skipped entirely when `GROUPS_VIA_MAC=1` (GitHub runs hand group posts to the Mac).
 """
 
 from __future__ import annotations
@@ -281,6 +282,7 @@ RELOADABLE_ENV_KEYS = (
     EXPIRES_KEY,
     "POST_TO_GROUPS",
     "ALLOW_WALL_ONLY_FALLBACK",
+    "REQUIRE_GROUPS",
     "LI_AT",
     "LINKEDIN_COOKIE",
 )
@@ -308,7 +310,7 @@ def run_preflight(
     Exit codes:
       0 — All required auth checks passed (safe to generate post & infographic).
       1 — LinkedIn API token missing/expired and could not be refreshed.
-      2 — LinkedIn Groups session invalid and wall-only fallback is not enabled.
+      2 — LinkedIn Groups session invalid and REQUIRE_GROUPS=1 is set.
     """
     load_dotenv(ENV_PATH, override=False)
     if reload_env:
@@ -365,7 +367,9 @@ def run_preflight(
     # ------------------------------------------------------------------
     # 2. Verify LinkedIn Groups Session (Playwright browser_profile / LI_AT)
     # ------------------------------------------------------------------
-    groups_disabled = skip_groups or _is_falsy(os.getenv("POST_TO_GROUPS"))
+    # GROUPS_VIA_MAC: this run (GitHub) only hands group posts to the Mac, so it has no session to check
+    groups_disabled = (skip_groups or _is_falsy(os.getenv("POST_TO_GROUPS"))
+                       or _is_truthy(os.getenv("GROUPS_VIA_MAC")))
     target_groups = [] if groups_disabled else load_target_groups()
 
     if groups_disabled:
@@ -394,27 +398,25 @@ def run_preflight(
             outcome = outcome2
             print(f"❌ Groups session still failing after login: {outcome.get('detail')}")
 
-    wall_only = allow_wall_only or _is_truthy(os.getenv("ALLOW_WALL_ONLY_FALLBACK"))
-    if wall_only:
+    # A broken group session must never stop the wall post: the wall uses the official API token,
+    # which works on its own. Only REQUIRE_GROUPS=1 restores the old "stop everything" behaviour.
+    strict = _is_truthy(os.getenv("REQUIRE_GROUPS")) and not (
+        allow_wall_only or _is_truthy(os.getenv("ALLOW_WALL_ONLY_FALLBACK")))
+    fix_hint = "Fix on your Mac: run `./.venv/bin/python linkedin_groups.py --login` and sign in once."
+    if not strict:
         warn_msg = (
-            "⚠️ LinkedIn Groups session failed preflight, continuing in wall-only mode "
-            f"(ALLOW_WALL_ONLY_FALLBACK): {outcome.get('detail')}"
+            "⚠️ LinkedIn Groups session is not working, so this post goes to your wall only (wall-only mode) "
+            f"({outcome.get('detail')}).\n{fix_hint}"
         )
         print(warn_msg)
         notify_telegram(warn_msg)
         return 0
 
-    fix_hint = (
-        "Fix on GitHub Actions: run `./.venv/bin/python scripts/sync_li_at.py` on your Mac "
-        "to refresh & sync the `LI_AT` secret automatically."
-        if os.getenv("GITHUB_ACTIONS")
-        else "Fix on Mac: run `./.venv/bin/python linkedin_groups.py --login`."
-    )
     err_msg = (
         "⛔ Preflight stopped BEFORE generating your post & infographic: "
         f"LinkedIn Groups session is not working ({outcome.get('detail')}).\n"
         f"{fix_hint}\n"
-        "Or run with `POST_TO_GROUPS=false` / `ALLOW_WALL_ONLY_FALLBACK=1` to post to your wall only."
+        "Or unset REQUIRE_GROUPS to post to your wall only when groups fail."
     )
     print(err_msg)
     notify_telegram(err_msg)

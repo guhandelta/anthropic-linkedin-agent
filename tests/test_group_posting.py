@@ -172,10 +172,12 @@ def test_check_groups_reports_the_sign_in_wall(monkeypatch, debug_dir):
     assert not res["logged_in"] and "did not accept" in res["detail"]
 
 
-def test_workflow_has_a_check_only_groups_mode():
+def test_workflow_never_opens_linkedin_groups_from_github():
+    """Using li_at from GitHub's servers makes LinkedIn end the session on the Mac too."""
     from pathlib import Path
     text = (Path(lg.__file__).parent / ".github/workflows/daily-post.yml").read_text()
-    assert "- groups-check" in text and "python linkedin_groups.py --check-groups" in text
+    assert "groups-check" not in text and "--check-groups" not in text
+    assert "LI_AT" not in text and "playwright install" not in text
 
 
 NEW_LAYOUT_FEED = "<html><head><title>Feed | LinkedIn</title></head><body><main>posts</main></body></html>"
@@ -237,8 +239,9 @@ def test_groups_are_skipped_when_switched_off(monkeypatch):
     assert "switched off" in tg._call.call_args.kwargs["text"]
 
 
-def test_workflow_enables_group_posting():
+def test_workflow_hands_group_posts_to_the_mac():
     from pathlib import Path
     text = (Path(lg.__file__).parent / ".github/workflows/daily-post.yml").read_text()
     assert 'POST_TO_GROUPS: "true"' in text
-    assert "playwright install --with-deps chromium" in text
+    assert 'GROUPS_VIA_MAC: "1"' in text
+    assert "git add -A state/group_queue" in text

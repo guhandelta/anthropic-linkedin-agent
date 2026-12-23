@@ -196,7 +196,8 @@ Review and command your agent directly from your mobile device via Telegram:
 * **Personal LinkedIn Wall:** Uses the official LinkedIn REST API (Restli 2.0) with direct image upload (`images?action=initializeUpload`) and structured text payloads.
 * **Source Attribution:** Automatically posts cited documentation URLs as the first comment on your publication to keep the main post clean and boost feed reach.
 * **Target LinkedIn Groups:** Uses headless Playwright browser automation with persistent session authentication, navigating to each group in your config, entering the text, attaching the image, and publishing with anti-bot delays.
-* **Checking group access without posting:** run the *Daily LinkedIn post* workflow with run mode `groups-check`. It opens your feed and the first group with the `LI_AT` cookie, says whether the post box is there, and saves screenshots to the run's `output` download (`group_debug/`). A real run that hits LinkedIn's sign-in wall stops after two groups and explains why on Telegram.
+* **Groups are posted from your Mac, never from GitHub.** LinkedIn cancels an `li_at` cookie that is used from GitHub's servers, and that logs your Mac out too. So a GitHub run posts to your wall, then leaves a note in `state/group_queue/`. A background job on the Mac ([`scripts/post_group_queue.py`](scripts/post_group_queue.py)) picks it up within about 10 minutes of the Mac being awake and posts to the groups with the Mac's own signed-in browser. Check it any time with `./.venv/bin/python scripts/post_group_queue.py --check`.
+* **A broken group session never blocks a post.** The wall post uses the official API token, so if groups fail, the wall post still goes out and Telegram tells you how to sign in again.
 
 ---
 
@@ -379,12 +380,16 @@ OPENAI_API_KEY="sk-proj-..."
 
 ### Step 5: LinkedIn Groups Browser Session Setup
 
-For automated group publishing via Playwright:
-1. Export your LinkedIn session cookie (`li_at`) from your browser using your browser's Developer Tools or an extension like *Cookie-Editor*.
-2. Paste the cookie value into `.env`:
-   ```ini
-   LI_AT="AQED..."
+Group posts run on your Mac with Playwright's own browser profile (`browser_profile/`). Do **not** copy the `li_at` cookie anywhere else: LinkedIn ends a session that shows up on a second computer or server.
+1. Sign in once (a Chromium window opens; press Enter in the terminal when you see your feed):
+   ```bash
+   ./.venv/bin/python linkedin_groups.py --login
    ```
+2. Install the background job that posts GitHub's queued group posts (every 10 minutes and on wake):
+   ```bash
+   ./setup_mac_group_poster.sh
+   ```
+   It also turns off the old daily `LI_AT` upload to GitHub. The job needs the GitHub CLI (`gh`) signed in, to download each post's image.
 
 ---
 
@@ -419,13 +424,13 @@ Run completely free on GitHub's infrastructure without maintaining a dedicated s
    * `LINKEDIN_ACCESS_TOKEN`
    * `TELEGRAM_BOT_TOKEN`
    * `TELEGRAM_CHAT_ID`
-   * `LI_AT`
+   * (No `LI_AT`: group posts run on your Mac. Delete an old one with `gh secret delete LI_AT`.)
 3. The included workflow [`.github/workflows/daily-post.yml`](file:///.github/workflows/daily-post.yml) automatically triggers every morning at **10:00 AM America/New_York**.
 4. Each run talks to you on Telegram from start to finish:
    1. It offers **3 fresh topics**. Tap one, or type your own topic (60 minutes to pick).
    2. It writes and fact-checks the post, then sends **the text alone** for approval (120 minutes). **Revise** rewrites it from your notes.
    3. Only after you approve the text does it draw the infographic. Text and picture then come back for a **final OK** (60 minutes).
-   4. It publishes to your feed and the groups, then commits the post and poster history.
+   4. It publishes to your feed, queues the group posts for your Mac, then commits the post and poster history.
 
    A run that ends without an approved draft sends a Telegram notice and shows as failed on GitHub. A topic you don't pick, or a draft you reject, simply posts nothing.
 

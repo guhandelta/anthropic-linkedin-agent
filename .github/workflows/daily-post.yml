@@ -9,7 +9,7 @@
 #   3. Research & Drafting: Discovers fresh documentation and synthesizes practitioner post.
 #   4. Infographic Rendering: CairoSVG + libcairo2 + Chromium renders 1080x1350 SVG/GIF.
 #   5. Telegram Review Gate: Sends interactive card to user; runner holds open for approval.
-#   6. Publish & Commit: Posts to LinkedIn Wall & Groups, then commits history to repo.
+#   6. Publish & Commit: Posts to the LinkedIn wall, queues group posts for the Mac, commits history.
 # ==============================================================================
 name: Daily LinkedIn post
 
@@ -37,7 +37,6 @@ on:
           - dry-run
           - publish
           - direct
-          - groups-check
       post_text:
         description: "direct mode only: the post text to publish (the Telegram inbox check fills this)"
         required: false
@@ -76,9 +75,8 @@ jobs:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          LI_AT: ${{ secrets.LI_AT }}
         run: |
-          for name in LINKEDIN_ACCESS_TOKEN TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID LI_AT; do
+          for name in LINKEDIN_ACCESS_TOKEN TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
             if [ -z "${!name}" ]; then echo "Missing required secret: $name" >&2; exit 1; fi
           done
           if [ -z "${ANTHROPIC_API_KEY}${OPENAI_API_KEY}${OPEN_AI_API_KEY}${GOOGLE_API_KEY}${GEMINI_API_KEY}" ]; then
@@ -100,30 +98,21 @@ jobs:
       - name: Install Python Dependencies
         run: pip install -r requirements.txt
 
-      # Step 5: Install Playwright and Chromium browser binary for LinkedIn group posting.
-      # Retries up to 3 times to survive transient GitHub runner apt/CDN network blips.
-      - name: Install Playwright & Chromium
-        if: github.event_name == 'schedule' || inputs.run_mode == 'publish' || inputs.run_mode == 'direct' || inputs.run_mode == 'groups-check'
-        run: |
-          for attempt in 1 2 3; do
-            playwright install --with-deps chromium && exit 0
-            echo "Playwright install attempt $attempt failed; retrying..." >&2
-            sleep $((attempt * 5))
-          done
-          exit 1
+      # Step 5: No browser here. LinkedIn cancels an li_at cookie used from GitHub's servers (and logs
+      # your Mac out with it), so group posts are handed to the Mac: see group_queue.py and
+      # scripts/post_group_queue.py. This run only uses the official API token for the wall post.
 
-      # Step 5b: Verify LINKEDIN_ACCESS_TOKEN and LI_AT group session live BEFORE drafting & rendering
+      # Step 5b: Verify LINKEDIN_ACCESS_TOKEN BEFORE drafting & rendering (groups are the Mac's job)
       - name: Preflight LinkedIn API Token & Groups
         id: preflight
         if: github.event_name == 'schedule' || inputs.run_mode == 'publish' || inputs.run_mode == 'direct'
         env:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
-          LI_AT: ${{ secrets.LI_AT }}
-          POST_TO_GROUPS: "true"
+          GROUPS_VIA_MAC: "1"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           NO_BROWSER: "1"
-        run: python ensure_token.py --no-refresh
+        run: python ensure_token.py --no-refresh --skip-groups
 
       # Step 6: Execute the autonomous agent pipeline
       - name: Run LinkedIn Agent
@@ -137,12 +126,13 @@ jobs:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          LI_AT: ${{ secrets.LI_AT }}
           TOPIC: ${{ inputs.topic }}
           RUN_MODE: ${{ inputs.run_mode }}
           POST_TEXT: ${{ inputs.post_text }}
           PYTHONUNBUFFERED: "1"         # log lines with their real times
           POST_TO_GROUPS: "true"
+          # Group posts are queued for the Mac (state/group_queue/) instead of posted from here
+          GROUPS_VIA_MAC: "1"
           # The three waits must fit the job's 350-minute timeout with time left for the work.
           TELEGRAM_TOPIC_WAIT_MINUTES: "60"
           TELEGRAM_TEXT_WAIT_MINUTES: "120"
@@ -166,10 +156,6 @@ jobs:
             direct)
               if [ -z "$POST_TEXT" ]; then echo "direct mode needs post_text" >&2; exit 2; fi
               python agent.py --interactive --direct "$POST_TEXT"
-              ;;
-            groups-check)
-              # Posts nothing: checks that LinkedIn accepts LI_AT and shows the first group's post box
-              python linkedin_groups.py --check-groups
               ;;
             *)
               echo "Unknown run mode: $RUN_MODE" >&2
@@ -210,7 +196,8 @@ jobs:
           # never push that branch's code to main, and main may have moved during the approval wait.
           keep="$RUNNER_TEMP/history"
           mkdir -p "$keep/state"
-          cp posted.json topic_history.json scripts/merge_history.py "$keep/"
+          cp posted.json topic_history.json scripts/merge_history.py group_queue.py "$keep/"
+          if [ -d state/group_queue ]; then cp -R state/group_queue "$keep/state/"; fi
           if [ -f state/poster_style.json ]; then cp state/poster_style.json "$keep/state/"; fi
           for attempt in 1 2 3 4; do
             git fetch origin main && git checkout -f -B history-update origin/main
@@ -220,6 +207,14 @@ jobs:
             # Poster history keeps every post's layout and colours different across runs
             if [ -f "$keep/state/poster_style.json" ]; then
               mkdir -p state && cp "$keep/state/poster_style.json" state/ && git add state/poster_style.json
+            fi
+            # Group posts waiting for the Mac (notes older than 14 days are removed)
+            if [ -d "$keep/state/group_queue" ]; then
+              mkdir -p state/group_queue && cp "$keep"/state/group_queue/*.json state/group_queue/ 2>/dev/null || true
+            fi
+            if [ -d state/group_queue ]; then
+              python "$keep/group_queue.py" prune --dir state/group_queue
+              git add -A state/group_queue
             fi
             if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
             git commit -m "Log editorial activity [skip ci]"

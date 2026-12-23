@@ -4,6 +4,7 @@ __pycache__/
 output/
 state/*
 !state/poster_style.json
+!state/group_queue/
 browser_profile/
 *.pyc
 *.log

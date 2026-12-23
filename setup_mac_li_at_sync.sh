@@ -12,6 +12,10 @@
 # ==============================================================================
 set -e
 
+echo "⛔ Retired: sending your LinkedIn cookie to GitHub makes LinkedIn log you out everywhere."
+echo "   Group posts now run on this Mac instead. Run: ./setup_mac_group_poster.sh"
+exit 1
+
 PLIST_NAME="com.guha.linkedin-li-at-sync.plist"
 PLIST_PATH="$HOME/Library/LaunchAgents/$PLIST_NAME"
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

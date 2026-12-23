@@ -1,4 +1,10 @@
-"""One-command sync of LinkedIn's `li_at` cookie (and optional API token) to GitHub Secrets.
+"""RETIRED for daily use: group posts now run on the Mac (scripts/post_group_queue.py).
+
+LinkedIn cancels an `li_at` session that is used both from GitHub's servers and from your Mac,
+which logs the Mac out too. Uploading the cookie to GitHub therefore breaks group posting.
+`main()` refuses to upload unless you pass --i-understand-linkedin-will-log-me-out.
+
+One-command sync of LinkedIn's `li_at` cookie (and optional API token) to GitHub Secrets.
 
 Flow:
   1. Verifies GitHub CLI (`gh`) is installed and authenticated.
@@ -257,7 +263,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--verify-github", action="store_true", help="Trigger `daily-post.yml` (`groups-check`) after syncing.")
     parser.add_argument("--dry-run", action="store_true", help="Check extraction & `gh` auth without updating GitHub secrets.")
     parser.add_argument("--repo", default=None, help="Optional GitHub repo in `owner/name` format (defaults to current repo).")
+    parser.add_argument("--i-understand-linkedin-will-log-me-out", dest="force", action="store_true",
+                        help="Upload anyway (LinkedIn will likely end this session on the Mac too).")
     args = parser.parse_args(argv)
+    if not args.force and not args.dry_run:
+        print("⛔ Not uploading li_at to GitHub: LinkedIn cancels a cookie used from GitHub's servers,\n"
+              "   which logs your Mac out as well. Group posts now run on this Mac.\n"
+              "   Sign in once with: ./.venv/bin/python linkedin_groups.py --login\n"
+              "   and install the poster with: ./setup_mac_group_poster.sh")
+        return 3
     return sync(
         relogin=args.relogin,
         no_login=args.no_login,
