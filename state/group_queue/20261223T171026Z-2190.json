@@ -1,0 +1,28 @@
+{
+  "id": "20261223T171026Z-2190",
+  "created": "2026-12-23T17:10:26+00:00",
+  "text": "A pitfall with DOM visibility is assuming an observer only runs when elements scroll into view. Developers write an IntersectionObserver callback assuming targets just appeared. Then analytics fire on load, animations attach prematurely, or infinite scroll queries dispatch before touching scrollbars.\n\nThe browser is not malfunctioning. This behavior is explicit in how the Intersection Observer API is designed.\n\nMDN states callbacks execute under two circumstances: when a target element intersects the device viewport or specified root ancestor element, and when initially watching a target element.\n\nWhy does this immediate initial callback exist?\n\nBefore calculating future intersection transitions, the browser establishes a baseline. Calling observer.observe(target) reports starting state. The API avoids waiting for scrolls. Even below the fold with an intersection ratio of 0.0, observers queue entries communicating initial status.\n\nIf your callback looks like this:\n\nconst observer = new IntersectionObserver((entries) => {\n entries.forEach((entry) => {\n fetchNextPage();\n });\n});\nobserver.observe(sentinelElement);\n\nThen fetchNextPage() executes when observe() is invoked, even if the sentinel is invisible offscreen. 🎯\n\nApply three principles:\n\n1. Always evaluate the entry.isIntersecting boolean\n\nCallbacks receive IntersectionObserverEntry objects with geometry metadata: boundingClientRect, intersectionRect, rootBounds, time, intersectionRatio, and isIntersecting. Wrap logic in conditionals:\n\nif (entry.isIntersecting) {\n loadContent(entry.target);\n}\n\nFor a default threshold of 0.0, callbacks invoke upon transition of the boolean isIntersecting. When observe() runs on offscreen elements, isIntersecting is false during baseline execution, preventing unwanted calls.\n\n2. Configure explicit root elements and root margins\n\nThe intersection root defaults to the browser viewport if unspecified or null. Track elements in a scrollable ancestor by passing it as the root option. Targets must be a descendant of the specified root element. Customize rootMargin with pixel or percentage offsets to resize root bounding boxes. 📐\n\n3. Protect the main thread during callback execution\n\nWhile intersection calculations are asynchronous, callbacks dispatch on the main thread. MDN emphasizes callbacks must operate quickly. Delegate tasks using Window.requestIdleCallback() instead of blocking the main thread during rapid scrolls. ⚡\n\nTechnical Takeaway:\n\nVerify entry.isIntersecting before triggering actions. Calling observer.observe(target) queues notifications reporting initial states, even offscreen. Tradeoff: IntersectionObserver checks bounding rectangles and approximate percentage thresholds, but cannot trigger logic based on the exact number or identity of specific overlapping pixels.\n\nHave you ever debugged an accidental initial trigger caused by an unverified IntersectionObserver callback?\n\n#WebDevelopment #JavaScript #Frontend #Performance",
+  "groups": [
+    "https://www.linkedin.com/groups/715247/",
+    "https://www.linkedin.com/groups/6744403/",
+    "https://www.linkedin.com/groups/3746827/",
+    "https://www.linkedin.com/groups/9078014/",
+    "https://www.linkedin.com/groups/10447580/",
+    "https://www.linkedin.com/groups/6519652/",
+    "https://www.linkedin.com/groups/4314060/",
+    "https://www.linkedin.com/groups/121615/",
+    "https://www.linkedin.com/groups/10319900/",
+    "https://www.linkedin.com/groups/13982625/",
+    "https://www.linkedin.com/groups/14270729/",
+    "https://www.linkedin.com/groups/13987522/",
+    "https://www.linkedin.com/groups/12785207/",
+    "https://www.linkedin.com/groups/10351856/",
+    "https://www.linkedin.com/groups/10356709/",
+    "https://www.linkedin.com/groups/8267511/",
+    "https://www.linkedin.com/groups/3998994/"
+  ],
+  "post_urn": "urn:li:share:7541550793628463104",
+  "run_id": "51382432463",
+  "repository": "guhandelta/anthropic-linkedin-agent",
+  "image": "group_queue/20261223T171026Z-2190.gif"
+}

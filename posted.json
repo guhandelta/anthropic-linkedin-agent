@@ -1029,5 +1029,20 @@
         "claim": "requestVideoFrameCallback() tries to match the video frame rate. More specifically, the callback will run at the lower of the video frame rate and the browser paint refresh rate."
       }
     ]
+  },
+  {
+    "date": "2026-12-23T17:10:26",
+    "draft_id": "20261223-80b65aef",
+    "source_domain": "developer.mozilla.org/en-US/docs/Web/API",
+    "headline": "Why IntersectionObserver Fires Immediately on Initial Observation",
+    "post_urn": "urn:li:share:7541550793628463104",
+    "chars": 2970,
+    "sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
+        "publication_date": null,
+        "claim": "The first time the observer is initially asked to watch a target element."
+      }
+    ]
   }
 ]

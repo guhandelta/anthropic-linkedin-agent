@@ -2603,5 +2603,49 @@
     "status": "suggested",
     "source": "aiprofitboardroom.com/blog",
     "recorded_at": "2026-12-23"
+  },
+  {
+    "topic": "Why IntersectionObserver Fires Immediately on Initial Observation",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
+    ],
+    "technical_takeaway": "Always verify `entry.isIntersecting` inside your IntersectionObserver callback before executing actions like fetching resources or starting animations. Calling `observer.observe(target)` queues an immediate notification to report the element's initial intersection state, even if it is completely offscreen.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-23"
+  },
+  {
+    "topic": "Single-NIC VPC instances strand network bandwidth above 16 Gbps",
+    "source_urls": [
+      "https://www.ibm.com/blog/bandwidth-allocation-in-virtual-server-instances"
+    ],
+    "technical_takeaway": "On IBM Cloud VPC virtual server instances (VSIs), instance profiles allocate bandwidth (typically 2 Gbps per vCPU) that is partitioned into 75% networking and 25% block storage by default, with neither pool able to borrow from the other. Because individual network interfaces are capped at 16 Gbps (16,000 Mbps), large instances with more than 16 Gbps of networking allotment (such as a 16-vCPU profile with 24 Gbps allocated to networking) will silently strand the remaining bandwidth on a single interface. Attaching additional network interfaces divides the available network bandwidth equally across them, unlocking the full allocation. On the storage side, boot volumes automatically carve out a fixed 393 Mbps (3,000 IOPS × 16 KB block size), leaving only the remaining storage slice for attached data volumes.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "ibm.com/blog/cloud",
+    "recorded_at": "2026-12-23"
+  },
+  {
+    "topic": "Dynamic AST Rewriting for Native-Speed Model Serving",
+    "source_urls": [
+      "https://huggingface.co/blog/native-speed-vllm-transformers-backend"
+    ],
+    "technical_takeaway": "Instead of maintaining separate inference-only model ports to access specialized kernels and tensor parallelism, serving runtimes can use torch.fx to detect structural patterns and Python's ast module to rewrite operations in place (mapping subgraphs to fused kernels like QKVParallelLinear or MoE Expert Parallelism operators), achieving native inference throughput and CUDA Graph compatibility while preserving a single codebase for training and evaluation.",
+    "kind": "upgrade",
+    "status": "suggested",
+    "source": "huggingface.co/blog",
+    "recorded_at": "2026-12-23"
+  },
+  {
+    "topic": "Why IntersectionObserver Fires Immediately on Initial Observation",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
+    ],
+    "technical_takeaway": "Always verify entry.isIntersecting inside your IntersectionObserver callback before executing actions like fetching resources or starting animations. Calling observer.observe(target) queues an immediate notification to report the element's initial intersection state, even if it is completely offscreen.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-23"
   }
 ]
