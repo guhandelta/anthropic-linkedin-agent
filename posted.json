@@ -1044,5 +1044,14 @@
         "claim": "The first time the observer is initially asked to watch a target element."
       }
     ]
+  },
+  {
+    "date": "2026-12-24T00:46:22",
+    "draft_id": "20261224-direct-e867a6",
+    "source_domain": "Direct Post",
+    "headline": "Mastering Native Browser Observers",
+    "post_urn": "direct",
+    "chars": 2895,
+    "sources": []
   }
 ]

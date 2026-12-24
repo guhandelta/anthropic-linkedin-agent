@@ -1,0 +1,28 @@
+{
+  "id": "20261224T004621Z-2438",
+  "created": "2026-12-24T00:46:21+00:00",
+  "text": "Observer Design Pattern - The When, What, where, and How: different observers on UI dev the developers need to know and utilize them effectively.\n\nStop attaching global scroll and resize listeners to the window.\n\nMost developers learn the Observer Design Pattern as a textbook architecture concept—a \"Subject\" maintaining a list of \"Observers\" and notifying them when state changes.\n\nIn modern UI development, it powers the browser’s native APIs.\n\nHere is how to use Observers effectively:\n\n🔍 The \"What\"\n\nInstead of JS polling the DOM or firing getBoundingClientRect() calls on the main thread, the Observer pattern flips the model. Subscribe to a browser event, and the engine notifies your callback asynchronously—only when things change.\n\n📍 The \"When & Where\": 4 Native Observers Every UI Dev Should Master\n\n1. IntersectionObserver (Visibility & Viewport)\n\nWhen to use: Lazy-loading images/components, infinite scrolling, sticky header triggers, analytics impression tracking.\n\nWhy it wins: Replaces heavy scroll event listeners. The browser calculates visibility off the main thread.\n\n2. ResizeObserver (Element Dimensions)\n\nWhen to use: Responsive data visualizations (D3/Chart.js/Canvas), dynamic grid layouts, component-level responsiveness where CSS Container Queries aren't enough.\n\nWhy it wins: window.onresize only fires when the viewport changes. ResizeObserver watches the exact DOM node—catching sidebar toggles, font-size changes, dynamic content injections.\n\n3. MutationObserver (DOM Tree Changes)\n\nWhen to use: Reacting to third-party widgets/scripts modifying your DOM, building browser extensions, enforcing accessibility attributes dynamically.\n\nWhy it wins: Batched, microtask-timed notifications for attribute, child-list, or text changes without setInterval polling.\n\n4. PerformanceObserver (Runtime Telemetry)\n\nWhen to use: Measuring real-user Core Web Vitals (INP, LCP, CLS), detecting Long Tasks (>50ms), tracking resource load times in production.\n\nWhy it wins: Streams performance entries directly from the browser engine without overhead.\n\n⚙️ The \"How\": 3 Rules for Production\n\nAlways clean up: Call observer.disconnect() (or .unobserve(el)) inside component teardown (useEffect cleanup). Dangling observers cause memory leaks in SPAs.\n\nReuse a single instance: Don't spin up 50 IntersectionObserver instances for a list of 50 cards. Create one observer and call .observe() on all 50 nodes.\n\nKeep callbacks lean: Observer callbacks run on the main thread. Avoid synchronous layout reflows inside them. Use rootMargin on IntersectionObserver to preload assets before they enter the viewport.\n\nThe Observer pattern bridges classic design patterns and Core Web Vitals optimization.\n\nWhich of these four browser Observers do you rely on the most—and which one do you think is the most underutilized on frontend teams? 👇\n\n#WebDevelopment #JavaScript #TypeScript #Frontend",
+  "groups": [
+    "https://www.linkedin.com/groups/715247/",
+    "https://www.linkedin.com/groups/6744403/",
+    "https://www.linkedin.com/groups/3746827/",
+    "https://www.linkedin.com/groups/9078014/",
+    "https://www.linkedin.com/groups/10447580/",
+    "https://www.linkedin.com/groups/6519652/",
+    "https://www.linkedin.com/groups/4314060/",
+    "https://www.linkedin.com/groups/121615/",
+    "https://www.linkedin.com/groups/10319900/",
+    "https://www.linkedin.com/groups/13982625/",
+    "https://www.linkedin.com/groups/14270729/",
+    "https://www.linkedin.com/groups/13987522/",
+    "https://www.linkedin.com/groups/12785207/",
+    "https://www.linkedin.com/groups/10351856/",
+    "https://www.linkedin.com/groups/10356709/",
+    "https://www.linkedin.com/groups/8267511/",
+    "https://www.linkedin.com/groups/3998994/"
+  ],
+  "post_urn": "urn:li:share:7541665530454126592",
+  "run_id": "51475233814",
+  "repository": "guhandelta/anthropic-linkedin-agent",
+  "image": "group_queue/20261224T004621Z-2438.gif"
+}
