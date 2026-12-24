@@ -2680,5 +2680,49 @@
     "status": "suggested",
     "source": "httpwg.org/specs",
     "recorded_at": "2026-12-23"
+  },
+  {
+    "topic": "Why rel=\"preload\" as=\"image\" Still Fetches at Low Priority",
+    "source_urls": [
+      "https://web.dev/learn/performance/resource-hints"
+    ],
+    "technical_takeaway": "Browsers process page loading in two phases: phase one downloads critical resources (such as HTML and render-blocking scripts/styles), while Low-priority requests are deferred until blocking scripts finish execution. Preloading an image via `<link rel=\"preload\" as=\"image\">` only triggers early discovery—it does not alter the resource's baseline Low priority. To avoid having critical visual assets (like an LCP background image) stalled behind blocking scripts during phase one, you must explicitly add `fetchpriority=\"high\"` to the preload link element.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-24"
+  },
+  {
+    "topic": "Why Element.checkVisibility() Ignores CSS opacity and visibility by Default",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Element/checkVisibility"
+    ],
+    "technical_takeaway": "By default, Element.checkVisibility() only validates that an element generates a layout box (failing on display: none or display: contents) and is not skipped by content-visibility: hidden. To check whether an element is visually invisible to users via CSS styles or auto-skipping, you must explicitly pass options such as { visibilityProperty: true, opacityProperty: true, contentVisibilityAuto: true }.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-24"
+  },
+  {
+    "topic": "Flask 2.0 Shortcut Route Decorators and Nested Blueprints",
+    "source_urls": [
+      "https://palletsprojects.com/blog/flask-2-0-released/"
+    ],
+    "technical_takeaway": "In Flask 2.0 and later, views can be defined with explicit HTTP method decorators like @app.get(), @app.post(), @app.put(), and @app.delete() rather than passing arrays to @app.route(..., methods=[...]). Additionally, nested blueprints allow developers to register child blueprints onto parent blueprints, automatically prefixing routes and nesting URL namespaces without needing top-level application coordination.",
+    "kind": "upgrade",
+    "status": "suggested",
+    "source": "palletsprojects.com/blog",
+    "recorded_at": "2026-12-24"
+  },
+  {
+    "topic": "Why Element.checkVisibility() Ignores CSS opacity and visibility by Default",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Element/checkVisibility"
+    ],
+    "technical_takeaway": "By default, Element.checkVisibility() only validates that an element generates a layout box (failing on display: none or display: contents) and is not skipped by content-visibility: hidden. To check whether an element is visually invisible to users via CSS styles or auto-skipping, you must explicitly pass options such as { visibilityProperty: true, opacityProperty: true, contentVisibilityAuto: true }.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-24"
   }
 ]

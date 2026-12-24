@@ -1053,5 +1053,20 @@
     "post_urn": "direct",
     "chars": 2895,
     "sources": []
+  },
+  {
+    "date": "2026-12-24T20:35:02",
+    "draft_id": "20261224-9d5d5bc0",
+    "source_domain": "developer.mozilla.org/en-US/docs/Web/API",
+    "headline": "Why Element.checkVisibility() Ignores CSS opacity and visibility by Default",
+    "post_urn": "urn:li:share:7541964669930876928",
+    "chars": 2857,
+    "sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/checkVisibility",
+        "date": "2026-06-18",
+        "claim": "The checkVisibility() method of the Element interface checks whether the element is potentially visible. The method returns false in either of the following situations: The element doesn't have an associated box, for example because the CSS display property is set to none or contents . The element is not being rendered because the element or an ancestor element sets the content-visibility property to hidden ."
+      }
+    ]
   }
 ]
