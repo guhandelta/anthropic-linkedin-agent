@@ -2724,5 +2724,38 @@
     "status": "drafted",
     "source": "developer.mozilla.org/en-US/docs/Web/API",
     "recorded_at": "2026-12-24"
+  },
+  {
+    "topic": "Parser-blocking scripts wait for in-flight render-blocking CSS before executing",
+    "source_urls": [
+      "https://web.dev/learn/performance/optimize-resource-loading"
+    ],
+    "technical_takeaway": "Even if a synchronous script (external or inline) is already downloaded or parsed, the browser holds execution if render-blocking CSS is currently in flight to ensure queries like `element.getComputedStyle()` resolve accurately against a completed CSSOM. Because this delays HTML parsing further down the document, non-critical scripts should always be declared with `defer`, `async`, or `type=\"module\"` to prevent in-flight stylesheets from holding the JavaScript thread and HTML parser hostage.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-25"
+  },
+  {
+    "topic": "Why calling getContext() breaks transferControlToOffscreen()",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/transferControlToOffscreen"
+    ],
+    "technical_takeaway": "Never call getContext() on a DOM <canvas> element you intend to transfer to a worker; once any context mode is initialized, calling transferControlToOffscreen() throws an InvalidStateError DOMException. Perform context capability checks on a separate temporary canvas instead.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-25"
+  },
+  {
+    "topic": "Scoping View Transition Names Dynamically to Prevent Collisions",
+    "source_urls": [
+      "https://tympanus.net/codrops/2024/01/19/making-css-view-transitions-easy-with-velvette/"
+    ],
+    "technical_takeaway": "In the CSS View Transitions API, every active view-transition-name must be unique across the document when snapshots are captured. Setting static transition names on repeating elements like list items causes selector collisions and unnecessary snapshot captures. Instead of hardcoding persistent transition names across stylesheets, assign view-transition-name rules dynamically—such as via parameterized selectors or temporary root classes scoped strictly to the transition capture lifecycle—and clear them once the transition finishes.",
+    "kind": "upgrade",
+    "status": "suggested",
+    "source": "tympanus.net/codrops",
+    "recorded_at": "2026-12-25"
   }
 ]
