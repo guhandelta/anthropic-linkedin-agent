@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import random
 import sys
 import time
 from pathlib import Path
@@ -98,6 +99,39 @@ def login_interactive():
 BLOCKED_URL_PARTS = ("/login", "/authwall", "/checkpoint", "/uas/", "/signup", "/m/login")
 DEBUG_DIR = ROOT / "output" / "group_debug"
 STOP_AFTER_NO_POST_BOX = 2
+STOP_AFTER_SUBMIT_OPEN = 2
+
+
+def read_submission_error(page) -> str:
+    """Best-effort extraction of visible inline error or toast text after clicking Post."""
+    try:
+        raw = page.evaluate("""() => {
+            const selectors = [
+                "[role='alert']",
+                ".artdeco-toast-item",
+                ".artdeco-inline-feedback--error",
+                ".share-creation-state__error",
+                "[data-test-artdeco-toast-item-type='error']",
+            ];
+            const seen = new Set();
+            const parts = [];
+            for (const sel of selectors) {
+                for (const el of document.querySelectorAll(sel)) {
+                    const r = el.getBoundingClientRect();
+                    if (!r.width || !r.height) continue;
+                    const text = (el.innerText || '').trim().replace(/\\s+/g, ' ');
+                    if (text && !seen.has(text)) {
+                        seen.add(text);
+                        parts.push(text);
+                    }
+                }
+            }
+            return parts.join(' | ');
+        }""")
+    except Exception:  # noqa: BLE001 - diagnostics only
+        return ""
+    cleaned = " ".join((raw or "").split())
+    return cleaned[:160]
 
 
 def page_block_reason(page) -> str:
@@ -308,7 +342,21 @@ def post_to_single_group(page, group_url: str, text: str, image_path: Path | Non
             return True
         except Exception:
             if submit_btn.is_visible():
-                print(f"  ⚠️ Submission dialog stayed open on {group_url}")
+                label = "submit-open-" + group_url.rstrip("/").rsplit("/", 1)[-1]
+                seen = save_page_debug(page, label)
+                err_text = read_submission_error(page)
+                blocked = page_block_reason(page)
+                print(
+                    f"  ⚠️ Submission dialog stayed open on {group_url}"
+                    + (f" ({err_text})" if err_text else "")
+                )
+                if diagnostics is not None:
+                    diagnostics.update(
+                        submit_stayed_open=True,
+                        submit_error=err_text,
+                        blocked=blocked,
+                        page=seen,
+                    )
                 return False
             print(f"  ✅ Successfully posted to {group_url}")
             return True
@@ -321,9 +369,10 @@ def post_to_groups(
     groups: list[str],
     text: str,
     image_path: Path | None = None,
-    delay_seconds: int = 12,
+    delay_seconds: int = 25,
     headless: bool = True,
     progress_callback: callable | None = None,
+    jitter_seconds: int = 10,
 ) -> dict:
     """Iterate through target LinkedIn groups sequentially with delays between each.
     
@@ -333,6 +382,7 @@ def post_to_groups(
     """
     results = {"success": [], "failed": []}
     no_box_streak = 0
+    submit_open_streak = 0
     if not groups:
         return results
 
@@ -373,9 +423,15 @@ def post_to_groups(
                 print(f"  ❌ Error posting to {group_url}: {e}")
                 results["failed"].append(group_url)
 
-            # A sign-in wall or security check, or no post box on the first two groups, means the
-            # session itself is the problem: stop instead of trying every group the same way.
-            no_box_streak = no_box_streak + 1 if diag.get("no_post_box") else 0
+            # A sign-in wall or security check, or repeated missing post boxes / stuck submit
+            # dialogs, means LinkedIn is blocking or throttling us: stop instead of hammering.
+            if ok:
+                no_box_streak = 0
+                submit_open_streak = 0
+            else:
+                no_box_streak = no_box_streak + 1 if diag.get("no_post_box") else 0
+                submit_open_streak = submit_open_streak + 1 if diag.get("submit_stayed_open") else 0
+
             if not results["success"] and (diag.get("blocked") or no_box_streak >= STOP_AFTER_NO_POST_BOX):
                 skipped = groups[idx:]
                 results["failed"].extend(skipped)
@@ -389,11 +445,43 @@ def post_to_groups(
                 if progress_callback:
                     progress_callback(f"⚠️ {results['error']}")
                 break
+            elif diag.get("blocked"):
+                skipped = groups[idx:]
+                results["failed"].extend(skipped)
+                results["error"] = (
+                    f"Stopped after {idx} of {len(groups)} groups: {diag['blocked']}. "
+                    "A screenshot was saved in output/group_debug."
+                )
+                print(f"❌ {results['error']}")
+                if progress_callback:
+                    progress_callback(f"⚠️ {results['error']}")
+                break
+            elif submit_open_streak >= STOP_AFTER_SUBMIT_OPEN:
+                skipped = groups[idx:]
+                results["failed"].extend(skipped)
+                if diag.get("submit_error"):
+                    results["error"] = (
+                        f"Stopped after {len(results['success'])} posted: LinkedIn kept the post dialog "
+                        f"open twice in a row (LinkedIn said: \"{diag['submit_error']}\"). "
+                        "A screenshot was saved in output/group_debug."
+                    )
+                else:
+                    results["error"] = (
+                        f"Stopped after {len(results['success'])} posted: LinkedIn kept the post dialog "
+                        "open twice in a row (likely a temporary group-posting rate limit). "
+                        "A screenshot was saved in output/group_debug."
+                    )
+                print(f"❌ {results['error']}")
+                if progress_callback:
+                    progress_callback(f"⚠️ {results['error']}")
+                break
 
-            # Wait human-like delay between group posts (except after the final group)
+            # Wait human-like delay (with jitter) between group posts (except after the final group)
             if idx < len(groups) and delay_seconds > 0:
-                print(f"  Waiting {delay_seconds}s before next group...")
-                time.sleep(delay_seconds)
+                cap = min(jitter_seconds, delay_seconds) if jitter_seconds > 0 else 0
+                wait_s = delay_seconds + (random.randint(0, cap) if cap > 0 else 0)
+                print(f"  Waiting {wait_s}s before next group...")
+                time.sleep(wait_s)
 
         context.close()
 

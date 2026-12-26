@@ -47,6 +47,59 @@ LOCK_PATH = STATE_DIR / "group_queue.lock"
 QUEUE_PATH_IN_GIT = "state/group_queue/"
 MAX_AGE_DAYS = 7          # older posts are skipped rather than posted late
 ALERT_EVERY_S = 12 * 3600
+DEFAULT_DELAY_SECONDS = 25
+RETRY_COOLDOWN_S = 45 * 60
+MAX_RETRY_ATTEMPTS = 3
+
+
+def _int_env(name: str, default: int) -> int:
+    raw = os.getenv(name)
+    if raw is None or not raw.strip():
+        return default
+    try:
+        return int(raw.strip())
+    except ValueError:
+        return default
+
+
+def is_item_due(item: dict, done: dict, now: float) -> bool:
+    """True when an item has never run or is a partial run past its retry cooldown."""
+    item_id = item.get("id")
+    if not item_id:
+        return False
+    if item_id not in done:
+        return True
+    rec = done[item_id]
+    if rec.get("status") != "partial":
+        return False
+    if not rec.get("failed"):
+        return False
+    try:
+        next_retry_at = float(rec.get("next_retry_at", 0))
+    except (TypeError, ValueError):
+        next_retry_at = 0.0
+    return now >= next_retry_at
+
+
+def plan_item_groups(item: dict, done: dict) -> tuple[list[str], list[str], int]:
+    """Return (target_groups, prior_success, prior_attempts) for a due queue item.
+
+    On a partial retry, only previously failed groups that are not already in `prior_success`
+    are targeted so already-posted groups are never double-posted.
+    """
+    rec = done.get(item.get("id"))
+    if isinstance(rec, dict) and rec.get("status") == "partial":
+        prior_success = list(dict.fromkeys(rec.get("success") or []))
+        success_set = set(prior_success)
+        failed = [g for g in (rec.get("failed") or []) if g not in success_set]
+        target_groups = list(dict.fromkeys(failed))
+        try:
+            prior_attempts = int(rec.get("attempts", 1))
+        except (TypeError, ValueError):
+            prior_attempts = 1
+        return target_groups, prior_success, prior_attempts
+    all_groups = list(dict.fromkeys(item.get("groups") or []))
+    return all_groups, [], 0
 
 
 def git(*args: str, binary: bool = False) -> subprocess.CompletedProcess:
@@ -147,9 +200,23 @@ def run(check: bool = False, dry_run: bool = False) -> int:
     if err:
         print(f"❌ {err}")
         return 1
+    now = time.time()
+    cooldown_s = _int_env("GROUP_RETRY_COOLDOWN_SECONDS", RETRY_COOLDOWN_S)
+    max_attempts = max(1, _int_env("GROUP_MAX_RETRY_ATTEMPTS", MAX_RETRY_ATTEMPTS))
+    delay = _int_env("GROUP_DELAY_SECONDS", DEFAULT_DELAY_SECONDS)
+
     done = load_json(DONE_PATH, {})
-    pending = [i for i in items if i.get("id") and i["id"] not in done]
-    print(f"{len(items)} queued group post(s) on GitHub, {len(pending)} not yet handled on this Mac.")
+    pending = [i for i in items if i.get("id") and is_item_due(i, done, now)]
+    cooling = [
+        i for i in items
+        if i.get("id") in done
+        and done[i["id"]].get("status") == "partial"
+        and not is_item_due(i, done, now)
+    ]
+    summary = f"{len(items)} queued group post(s) on GitHub, {len(pending)} not yet handled on this Mac."
+    if cooling:
+        summary += f" ({len(cooling)} partial retry waiting for cooldown)"
+    print(summary)
     if not pending and not check:
         return 0
 
@@ -157,7 +224,16 @@ def run(check: bool = False, dry_run: bool = False) -> int:
     print(("✅ " if ok else "❌ ") + f"LinkedIn session on this Mac: {detail}")
     if check:
         for i in pending:
-            print(f"  waiting: {i['id']} -> {len(i.get('groups', []))} groups")
+            target_groups, prior_success, _ = plan_item_groups(i, done)
+            kind = "retry" if prior_success else "waiting"
+            print(f"  {kind}: {i['id']} -> {len(target_groups)} groups")
+        for i in cooling:
+            rec = done[i["id"]]
+            try:
+                mins_left = max(1, round((float(rec.get("next_retry_at", 0)) - now) / 60))
+            except (TypeError, ValueError):
+                mins_left = 1
+            print(f"  cooling down: {i['id']} -> {len(rec.get('failed') or [])} groups (retry in ~{mins_left}m)")
         return 0 if ok else 2
     if not ok:
         alert_login_lost(detail)
@@ -167,39 +243,146 @@ def run(check: bool = False, dry_run: bool = False) -> int:
     import linkedin_groups
 
     for item in pending:
-        groups = item.get("groups") or []
+        target_groups, prior_success, prior_attempts = plan_item_groups(item, done)
+        attempt_num = prior_attempts + 1
+        total_groups = len(item.get("groups") or []) or (len(prior_success) + len(target_groups))
+        if not target_groups:
+            done[item["id"]] = {
+                "status": "done",
+                "at": time.time(),
+                "attempts": prior_attempts,
+                "success": prior_success,
+                "failed": [],
+            }
+            save_json(DONE_PATH, done)
+            continue
         if group_queue.item_age_days(item) > MAX_AGE_DAYS:
             print(f"Skipping {item['id']}: older than {MAX_AGE_DAYS} days.")
             if not dry_run:
-                done[item["id"]] = {"status": "skipped-too-old", "at": time.time()}
+                if prior_success:
+                    done[item["id"]] = {
+                        "status": "done",
+                        "at": time.time(),
+                        "attempts": prior_attempts,
+                        "success": prior_success,
+                        "failed": target_groups,
+                    }
+                else:
+                    done[item["id"]] = {"status": "skipped-too-old", "at": time.time()}
                 save_json(DONE_PATH, done)
             continue
         if dry_run:
-            print(f"Would post {item['id']} to {len(groups)} groups:\n{item.get('text', '')[:200]}...")
+            if prior_attempts > 0:
+                print(
+                    f"Would retry {item['id']} ({len(target_groups)} remaining of {total_groups} groups):\n"
+                    f"{item.get('text', '')[:200]}..."
+                )
+            else:
+                print(f"Would post {item['id']} to {len(target_groups)} groups:\n{item.get('text', '')[:200]}...")
             continue
         # Record first, so a crash halfway can never post the same thing twice
-        done[item["id"]] = {"status": "started", "at": time.time()}
+        done[item["id"]] = {
+            "status": "started",
+            "at": time.time(),
+            "attempts": attempt_num,
+            "success": prior_success,
+            "failed": target_groups,
+        }
         save_json(DONE_PATH, done)
         with tempfile.TemporaryDirectory() as tmp:
             try:
                 image = download_image(item, Path(tmp))
             except Exception as e:  # noqa: BLE001
-                done[item["id"]] = {"status": "image-failed", "at": time.time(), "error": str(e)}
-                save_json(DONE_PATH, done)
-                notify(f"⚠️ Your Mac could not post to the groups: {e}")
+                if attempt_num < max_attempts:
+                    done[item["id"]] = {
+                        "status": "partial",
+                        "at": time.time(),
+                        "attempts": attempt_num,
+                        "next_retry_at": time.time() + cooldown_s,
+                        "success": prior_success,
+                        "failed": target_groups,
+                        "error": str(e),
+                    }
+                    save_json(DONE_PATH, done)
+                    cooldown_min = max(1, round(cooldown_s / 60))
+                    notify(
+                        f"⚠️ Your Mac could not post to the groups: {e}. "
+                        f"Will retry in about {cooldown_min} minutes."
+                    )
+                else:
+                    done[item["id"]] = {
+                        "status": "image-failed",
+                        "at": time.time(),
+                        "attempts": attempt_num,
+                        "success": prior_success,
+                        "failed": target_groups,
+                        "error": str(e),
+                    }
+                    save_json(DONE_PATH, done)
+                    notify(f"⚠️ Your Mac could not post to the groups: {e}")
                 continue
-            delay = int(os.getenv("GROUP_DELAY_SECONDS", "12"))
-            res = linkedin_groups.post_to_groups(groups, item.get("text", ""), image,
-                                                 delay_seconds=delay)
-        posted, failed = res.get("success", []), res.get("failed", [])
-        done[item["id"]] = {"status": "done", "at": time.time(), "success": posted, "failed": failed}
-        save_json(DONE_PATH, done)
-        if len(posted) == len(groups):
-            notify(f"🎉 Your Mac posted today's post to all {len(posted)} LinkedIn groups.")
-        else:
+            try:
+                res = linkedin_groups.post_to_groups(
+                    target_groups,
+                    item.get("text", ""),
+                    image,
+                    delay_seconds=delay,
+                )
+            except Exception as e:  # noqa: BLE001
+                err_msg = str(e).strip().splitlines()[0][:200] if str(e).strip() else e.__class__.__name__
+                print(f"❌ Unexpected error during group posting: {err_msg}")
+                res = {
+                    "success": [],
+                    "failed": list(target_groups),
+                    "error": f"Browser hit an unexpected issue ({err_msg}).",
+                }
+        all_success = list(dict.fromkeys(prior_success + res.get("success", [])))
+        success_set = set(all_success)
+        still_failed = list(dict.fromkeys(g for g in res.get("failed", []) if g not in success_set))
+        if not still_failed:
+            done[item["id"]] = {
+                "status": "done",
+                "at": time.time(),
+                "attempts": attempt_num,
+                "success": all_success,
+                "failed": [],
+            }
+            save_json(DONE_PATH, done)
+            if prior_attempts > 0:
+                notify(f"🎉 Retry complete! Your Mac finished posting to all {len(all_success)} LinkedIn groups.")
+            else:
+                notify(f"🎉 Your Mac posted today's post to all {len(all_success)} LinkedIn groups.")
+        elif attempt_num < max_attempts:
+            done[item["id"]] = {
+                "status": "partial",
+                "at": time.time(),
+                "attempts": attempt_num,
+                "next_retry_at": time.time() + cooldown_s,
+                "success": all_success,
+                "failed": still_failed,
+            }
+            save_json(DONE_PATH, done)
+            cooldown_min = max(1, round(cooldown_s / 60))
             extra = f"\n\n{res['error']}" if res.get("error") else ""
-            notify(f"⚠️ Your Mac posted to {len(posted)} of {len(groups)} LinkedIn groups."
-                   + (" Not posted: " + ", ".join(failed) if failed else "") + extra)
+            notify(
+                f"⚠️ Your Mac posted to {len(all_success)} of {total_groups} LinkedIn groups. "
+                f"Will automatically retry the remaining {len(still_failed)} group(s) in about "
+                f"{cooldown_min} minutes.\nNot posted yet: " + ", ".join(still_failed) + extra
+            )
+        else:
+            done[item["id"]] = {
+                "status": "done",
+                "at": time.time(),
+                "attempts": attempt_num,
+                "success": all_success,
+                "failed": still_failed,
+            }
+            save_json(DONE_PATH, done)
+            extra = f"\n\n{res['error']}" if res.get("error") else ""
+            notify(
+                f"⚠️ Your Mac posted to {len(all_success)} of {total_groups} LinkedIn groups "
+                f"after {attempt_num} attempts.\nNot posted: " + ", ".join(still_failed) + extra
+            )
     return 0
 
 

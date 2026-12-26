@@ -40,7 +40,7 @@ infographic:
 
 linkedin:
   api_version: "202610"   # YYYYMM; LinkedIn supports roughly the last 12 months
-  group_delay_seconds: 12 # delay between group posts to ensure human-like behavior
+  group_delay_seconds: 25 # base delay in seconds; post_to_groups adds 0-10s random jitter to stay below LinkedIn's burst rate limit
   target_groups:
     - https://www.linkedin.com/groups/715247/
     - https://www.linkedin.com/groups/6744403/

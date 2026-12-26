@@ -77,16 +77,19 @@ def is_port_free(host: str = "127.0.0.1", port: int = OAUTH_PORT) -> bool:
             return False
 
 
-def notify_telegram(text: str) -> None:
+def notify_telegram(text: str, disable_web_page_preview: bool = True) -> None:
     """Best-effort Telegram alert so headless/scheduled failures are visible immediately."""
     bot_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
     if not bot_token or not chat_id:
         return
+    data = {"chat_id": chat_id, "text": text}
+    if disable_web_page_preview:
+        data["disable_web_page_preview"] = "true"
     try:
         requests.post(
             f"https://api.telegram.org/bot{bot_token}/sendMessage",
-            data={"chat_id": chat_id, "text": text},
+            data=data,
             timeout=10,
         )
     except Exception:

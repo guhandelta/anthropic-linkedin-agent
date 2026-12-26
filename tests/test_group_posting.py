@@ -245,3 +245,129 @@ def test_workflow_hands_group_posts_to_the_mac():
     assert 'POST_TO_GROUPS: "true"' in text
     assert 'GROUPS_VIA_MAC: "1"' in text
     assert "git add -A state/group_queue" in text
+
+
+def _group_composer_html(closes_on_post: bool, toast_text: str = "", redirect_on_post: str = "") -> str:
+    if redirect_on_post:
+        action = f"location.replace({redirect_on_post!r});"
+    elif closes_on_post:
+        action = "btn.style.display = 'none';"
+    else:
+        toast_js = (
+            f"const t = document.createElement('div'); t.setAttribute('role', 'alert'); "
+            f"t.textContent = {toast_text!r}; document.body.appendChild(t);"
+            if toast_text else ""
+        )
+        action = toast_js or "/* keep modal open */"
+    return (
+        "<html><head><title>Group | LinkedIn</title></head><body>"
+        "<nav class='global-nav'>nav</nav>"
+        "<button id='start' onclick=\"document.getElementById('modal').style.display='block'\">Start a post</button>"
+        "<div id='modal' style='display:none'>"
+        "<div role='textbox' contenteditable='true'></div>"
+        f"<button id='post' class='share-actions__primary-action' onclick=\"const btn=this; {action}\">Post</button>"
+        "</div></body></html>"
+    )
+
+
+def _fast_submit(fn, max_wait_ms: int = 200):
+    """Cap Playwright waits/timeouts so stuck-dialog tests run fast while exercising real DOM logic."""
+    from playwright.sync_api import Locator
+
+    def wrapper(page, *a, **kw):
+        original_wait = page.wait_for_timeout
+        page.wait_for_timeout = lambda ms: original_wait(min(ms, 50))
+        original_loc_wait = Locator.wait_for
+
+        def capped_wait(self, state=None, timeout=None):
+            return original_loc_wait(self, state=state, timeout=min(timeout, max_wait_ms) if timeout else max_wait_ms)
+
+        Locator.wait_for = capped_wait
+        try:
+            return fn(page, *a, **kw)
+        finally:
+            Locator.wait_for = original_loc_wait
+
+    return wrapper
+
+
+def test_stuck_submit_dialog_stops_after_two_with_toast_and_screenshots(monkeypatch, debug_dir):
+    pages = {
+        "https://www.linkedin.com/feed/": SIGNED_IN_FEED,
+        "https://www.linkedin.com/groups/1/": _group_composer_html(closes_on_post=True),
+        "https://www.linkedin.com/groups/2/": _group_composer_html(closes_on_post=True),
+        "https://www.linkedin.com/groups/3/": _group_composer_html(
+            closes_on_post=False, toast_text="Something went wrong. Please try again later."
+        ),
+        "https://www.linkedin.com/groups/4/": _group_composer_html(
+            closes_on_post=False, toast_text="Something went wrong. Please try again later."
+        ),
+        "https://www.linkedin.com/groups/5/": _group_composer_html(closes_on_post=True),
+        "https://www.linkedin.com/groups/6/": _group_composer_html(closes_on_post=True),
+    }
+    monkeypatch.setattr(lg, "get_browser_context", _browser_with(pages))
+    monkeypatch.setattr(lg, "post_to_single_group", _fast_submit(lg.post_to_single_group))
+    messages = []
+    groups = [f"https://www.linkedin.com/groups/{n}/" for n in range(1, 7)]
+    res = lg.post_to_groups(groups, "Hello group", delay_seconds=0, progress_callback=messages.append)
+
+    assert res["success"] == [groups[0], groups[1]]
+    assert res["failed"] == groups[2:]
+    assert "Stopped after 2 posted" in res["error"]
+    assert "Something went wrong. Please try again later." in res["error"]
+    assert (debug_dir / "submit-open-3.png").exists()
+    assert (debug_dir / "submit-open-4.png").exists()
+    assert not (debug_dir / "submit-open-5.png").exists()
+    assert messages and "Stopped after 2 posted" in messages[-1]
+
+
+def test_stuck_submit_dialog_without_toast_gives_rate_limit_hint(monkeypatch, debug_dir):
+    pages = {
+        "https://www.linkedin.com/feed/": SIGNED_IN_FEED,
+        "https://www.linkedin.com/groups/1/": _group_composer_html(closes_on_post=False),
+        "https://www.linkedin.com/groups/2/": _group_composer_html(closes_on_post=False),
+        "https://www.linkedin.com/groups/3/": _group_composer_html(closes_on_post=True),
+    }
+    monkeypatch.setattr(lg, "get_browser_context", _browser_with(pages))
+    monkeypatch.setattr(lg, "post_to_single_group", _fast_submit(lg.post_to_single_group))
+    groups = [f"https://www.linkedin.com/groups/{n}/" for n in range(1, 4)]
+    res = lg.post_to_groups(groups, "Hello group", delay_seconds=0)
+
+    assert res["success"] == []
+    assert res["failed"] == groups
+    assert "likely a temporary group-posting rate limit" in res["error"]
+
+
+def test_mid_run_sign_in_wall_stops_immediately(monkeypatch, debug_dir):
+    pages = {
+        "https://www.linkedin.com/feed/": SIGNED_IN_FEED,
+        "https://www.linkedin.com/authwall": AUTHWALL,
+        "https://www.linkedin.com/groups/1/": _group_composer_html(closes_on_post=True),
+        "https://www.linkedin.com/groups/3/": _group_composer_html(closes_on_post=True),
+    }
+    redirects = {"https://www.linkedin.com/groups/2/": "https://www.linkedin.com/authwall"}
+    monkeypatch.setattr(lg, "get_browser_context", _browser_with(pages, redirects=redirects))
+    monkeypatch.setattr(lg, "post_to_single_group", _fast(lg.post_to_single_group))
+    groups = [f"https://www.linkedin.com/groups/{n}/" for n in range(1, 5)]
+    res = lg.post_to_groups(groups, "Hello group", delay_seconds=0)
+
+    assert res["success"] == [groups[0]]
+    assert res["failed"] == groups[1:]
+    assert "Stopped after 2 of 4 groups" in res["error"]
+    assert "authwall" in res["error"]
+
+
+def test_post_to_groups_applies_jittered_delay_and_skips_when_zero(monkeypatch, debug_dir):
+    sleeps = []
+    monkeypatch.setattr(lg, "get_browser_context", _browser_with({"https://www.linkedin.com/feed/": SIGNED_IN_FEED}))
+    monkeypatch.setattr(lg, "post_to_single_group", lambda *a, **kw: True)
+    monkeypatch.setattr(lg.time, "sleep", sleeps.append)
+    monkeypatch.setattr(lg.random, "randint", lambda a, b: b)  # deterministic upper bound of jitter
+
+    groups = ["https://www.linkedin.com/groups/1/", "https://www.linkedin.com/groups/2/", "https://www.linkedin.com/groups/3/"]
+    lg.post_to_groups(groups, "text", delay_seconds=25, jitter_seconds=10)
+    assert sleeps == [35, 35]
+
+    sleeps.clear()
+    lg.post_to_groups(groups, "text", delay_seconds=0, jitter_seconds=10)
+    assert sleeps == []

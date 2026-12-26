@@ -190,3 +190,111 @@ def test_setup_mac_group_poster_retires_the_old_sync():
     text = (Path(group_queue.__file__).parent / "setup_mac_group_poster.sh").read_text()
     assert "com.guha.linkedin-li-at-sync" in text and "post_group_queue.py" in text
     assert "<key>StartInterval</key>" in text and "<key>RunAtLoad</key>" in text
+
+
+def test_mac_partial_run_cools_down_then_retries_only_failed_groups(mac, monkeypatch):
+    import linkedin_groups
+
+    monkeypatch.setenv("GROUP_RETRY_COOLDOWN_SECONDS", "3600")
+    monkeypatch.setenv("GROUP_MAX_RETRY_ATTEMPTS", "3")
+    note = _note("p1")
+    note["groups"] = ["g1", "g2", "g3"]
+    monkeypatch.setattr(pgq, "fetch_queue", lambda: ([note], ""))
+
+    calls = []
+
+    def fake_post(groups, text, image, delay_seconds=25, **kw):
+        calls.append(list(groups))
+        if len(calls) == 1:
+            return {"success": ["g1"], "failed": ["g2", "g3"], "error": "Stopped after 1 posted."}
+        return {"success": ["g2", "g3"], "failed": []}
+
+    monkeypatch.setattr(linkedin_groups, "post_to_groups", fake_post)
+
+    # First run posts g1 and marks g2, g3 for retry after cooldown
+    assert pgq.run() == 0
+    assert calls == [["g1", "g2", "g3"]]
+    state = json.loads(pgq.DONE_PATH.read_text())["p1"]
+    assert state["status"] == "partial" and state["attempts"] == 1
+    assert state["success"] == ["g1"] and state["failed"] == ["g2", "g3"]
+    assert "1 of 3" in mac["sent"][-1] and "retry" in mac["sent"][-1].lower()
+
+    # Immediate rerun respects cooldown and does not post again
+    assert pgq.run() == 0
+    assert len(calls) == 1
+
+    # Once cooldown passes, only the 2 failed groups are retried
+    state["next_retry_at"] = time.time() - 5
+    pgq.save_json(pgq.DONE_PATH, {"p1": state})
+    assert pgq.run() == 0
+    assert calls == [["g1", "g2", "g3"], ["g2", "g3"]]
+    final = json.loads(pgq.DONE_PATH.read_text())["p1"]
+    assert final["status"] == "done" and final["attempts"] == 2
+    assert final["success"] == ["g1", "g2", "g3"] and final["failed"] == []
+    assert "Retry complete!" in mac["sent"][-1] and "all 3" in mac["sent"][-1]
+
+
+def test_mac_stops_retrying_after_max_attempts(mac, monkeypatch):
+    import linkedin_groups
+
+    monkeypatch.setenv("GROUP_RETRY_COOLDOWN_SECONDS", "0")
+    monkeypatch.setenv("GROUP_MAX_RETRY_ATTEMPTS", "2")
+    monkeypatch.setattr(pgq, "fetch_queue", lambda: ([_note("cap")], ""))
+    calls = []
+
+    def always_partial(groups, text, image, delay_seconds=25, **kw):
+        calls.append(list(groups))
+        if len(calls) == 1:
+            return {"success": ["g1"], "failed": ["g2"]}
+        return {"success": [], "failed": ["g2"]}
+
+    monkeypatch.setattr(linkedin_groups, "post_to_groups", always_partial)
+
+    assert pgq.run() == 0
+    assert json.loads(pgq.DONE_PATH.read_text())["cap"]["status"] == "partial"
+
+    assert pgq.run() == 0
+    final = json.loads(pgq.DONE_PATH.read_text())["cap"]
+    assert final["status"] == "done" and final["attempts"] == 2
+    assert "after 2 attempts" in mac["sent"][-1]
+
+    # No third run after hitting cap
+    assert pgq.run() == 0
+    assert len(calls) == 2
+
+
+def test_mac_handles_unexpected_post_exception_without_traceback(mac, monkeypatch):
+    import linkedin_groups
+
+    monkeypatch.setenv("GROUP_RETRY_COOLDOWN_SECONDS", "60")
+    monkeypatch.setenv("GROUP_MAX_RETRY_ATTEMPTS", "3")
+    monkeypatch.setattr(pgq, "fetch_queue", lambda: ([_note("boom")], ""))
+
+    def explode(*a, **kw):
+        raise RuntimeError("Target page crashed\nTraceback details here")
+
+    monkeypatch.setattr(linkedin_groups, "post_to_groups", explode)
+
+    assert pgq.run() == 0
+    state = json.loads(pgq.DONE_PATH.read_text())["boom"]
+    assert state["status"] == "partial" and state["failed"] == ["g1", "g2"]
+    assert "unexpected issue (Target page crashed)" in mac["sent"][-1]
+    assert "Traceback details here" not in mac["sent"][-1]
+
+
+def test_notify_telegram_disables_link_previews(monkeypatch):
+    import ensure_token
+
+    sent = {}
+
+    def fake_post(url, data=None, timeout=None):
+        sent["url"] = url
+        sent["data"] = data
+        return MagicMock(status_code=200)
+
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "bot-tok")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "12345")
+    monkeypatch.setattr(ensure_token.requests, "post", fake_post)
+
+    ensure_token.notify_telegram("Failed: https://www.linkedin.com/groups/13982625/")
+    assert sent["data"]["disable_web_page_preview"] == "true"
