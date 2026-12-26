@@ -2757,5 +2757,49 @@
     "status": "suggested",
     "source": "tympanus.net/codrops",
     "recorded_at": "2026-12-25"
+  },
+  {
+    "topic": "Cancel in-flight RSC requests using cacheSignal",
+    "source_urls": [
+      "https://react.dev/reference/react/cacheSignal"
+    ],
+    "technical_takeaway": "In React Server Components, invoke cacheSignal() during rendering to obtain an AbortSignal that automatically fires as soon as React finishes rendering (whether by successful completion, failure, or abortion). Pass this signal to fetch() or database operations so unneeded in-flight work is aborted immediately. Crucially, calling cacheSignal() outside of active rendering returns null, meaning async tasks initiated outside component rendering cannot be cancelled by it, and error handlers should inspect the signal's aborted property to differentiate intentional cancellation from actual application errors.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-26"
+  },
+  {
+    "topic": "Use the CSS Custom Highlight API to style text without mutating the DOM",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API"
+    ],
+    "technical_takeaway": "Instead of modifying the DOM tree with wrapper tags to highlight search hits, spelling checks, or syntax tokens, instantiate Range or StaticRange objects, pass them into a new Highlight instance, register it via CSS.highlights.set('custom-name', highlight), and style the range using the ::highlight(custom-name) pseudo-element. This keeps the DOM tree intact, avoids expensive layout reflows, and allows using StaticRange for lower overhead when ranges do not require automatic DOM-mutation tracking.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-26"
+  },
+  {
+    "topic": "Exfiltrating DOM Attributes via Inline CSS Conditionals",
+    "source_urls": [
+      "https://portswigger.net/research/inline-style-exfiltration"
+    ],
+    "technical_takeaway": "Untrusted input reflected into inline style attributes can be exploited to read sensitive DOM attributes without external stylesheets or CSS selectors by pairing attr(), custom properties, and CSS if() conditionals with image-set() to conditionally trigger network requests. Applications must avoid placing sensitive values in client-accessible DOM attributes and ensure user-controlled values cannot be bound directly into style attributes.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "portswigger.net/research",
+    "recorded_at": "2026-12-26"
+  },
+  {
+    "topic": "Cancel In-Flight Server Component Requests with cacheSignal",
+    "source_urls": [
+      "https://react.dev/reference/react/cacheSignal"
+    ],
+    "technical_takeaway": "In React Server Components, invoke cacheSignal() during rendering to obtain an AbortSignal that automatically fires as soon as React finishes rendering (whether by successful completion, failure, or abortion). Pass this signal to fetch() or database operations so unneeded in-flight work is aborted immediately. Crucially, calling cacheSignal() outside of active rendering returns null, meaning async tasks initiated outside component rendering cannot be cancelled by it, and error handlers should inspect the signal's aborted property to differentiate intentional cancellation from actual application errors.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-26"
   }
 ]

@@ -1,0 +1,28 @@
+{
+  "id": "20261226T002540Z-2177",
+  "created": "2026-12-26T00:25:40+00:00",
+  "text": "Building data-heavy layouts with React Server Components often introduces a challenge: orphaned server operations. When an async component kicks off requests or queries, they continue executing even if the render completes, errors, or aborts mid-stream. Work without an active consumer drains server resources and bloats execution time.\n\nReact provides an API to address this: cacheSignal. Calling cacheSignal() during rendering supplies an AbortSignal wired to the server render lifecycle.\n\n🌐 Understanding the Render Termination Lifecycle\n\ncacheSignal informs your data layer when the cache() lifetime is over. Calling it returns an AbortSignal that aborts as soon as React finishes rendering under three conditions:\n\n1. React has successfully completed rendering.\n2. The render was aborted.\n3. The render has failed.\n\nConnecting this signal to network calls or database adapters ensures work for a completed, canceled, or crashed render aborts immediately instead of continuing indefinitely.\n\n⚙️ Wiring In-Flight Requests\n\nTo cancel in-flight work, pass the signal to fetch or your data fetcher:\n\nimport { cache, cacheSignal } from 'react';\n\nconst dedupedFetch = cache(fetch);\n\nasync function UserProfile({ url }) {\n const res = await dedupedFetch(url, {\n signal: cacheSignal(),\n });\n const data = await res.json();\n return <div>{data.name}</div>;\n}\n\nWhen React finishes rendering, the signal fires, cleaning up pending requests automatically.\n\n⚠️ The Render Scope Boundary\n\nThe key constraint of cacheSignal is its execution scope. It returns an AbortSignal only if called during rendering. Outside rendering, cacheSignal returns null to make clear the scope is not cached forever.\n\nBecause of this, async operations started outside component rendering cannot be canceled:\n\n// Pitfall: Invoked at module scope\nconst response = fetch(url, { signal: cacheSignal() });\n\nasync function Component() {\n await response;\n}\n\nBecause cacheSignal evaluates to null outside rendering, this fetch receives null and never aborts when Component finishes rendering.\n\n🛡️ Filtering Cancellation From Real Errors\n\nWhen server operations abort, utilities often throw errors (like a closed database connection or aborted fetch). Logging these cancellations as failures floods monitoring with false alarms. Inspect the aborted property on the signal from cacheSignal to distinguish intentional cancellation from application errors:\n\nasync function getData(id) {\n try {\n return await queryDatabase(id);\n } catch (error) {\n if (!cacheSignal()?.aborted) {\n logError(error);\n }\n return null;\n }\n}\n\nCurrently, cacheSignal is only used with React Server Components. In Client Components, it returns null today, though in the future it will also be used when a client cache refreshes or invalidates.\n\nAre you passing cancellation signals down to your RSC database queries and fetch calls? #React #WebDevelopment #FullStack #SoftwareEngineering",
+  "groups": [
+    "https://www.linkedin.com/groups/715247/",
+    "https://www.linkedin.com/groups/6744403/",
+    "https://www.linkedin.com/groups/3746827/",
+    "https://www.linkedin.com/groups/9078014/",
+    "https://www.linkedin.com/groups/10447580/",
+    "https://www.linkedin.com/groups/6519652/",
+    "https://www.linkedin.com/groups/4314060/",
+    "https://www.linkedin.com/groups/121615/",
+    "https://www.linkedin.com/groups/10319900/",
+    "https://www.linkedin.com/groups/13982625/",
+    "https://www.linkedin.com/groups/14270729/",
+    "https://www.linkedin.com/groups/13987522/",
+    "https://www.linkedin.com/groups/12785207/",
+    "https://www.linkedin.com/groups/10351856/",
+    "https://www.linkedin.com/groups/10356709/",
+    "https://www.linkedin.com/groups/8267511/",
+    "https://www.linkedin.com/groups/3998994/"
+  ],
+  "post_urn": "urn:li:share:7542385097753374720",
+  "run_id": "51869467106",
+  "repository": "guhandelta/anthropic-linkedin-agent",
+  "image": "group_queue/20261226T002540Z-2177.gif"
+}
