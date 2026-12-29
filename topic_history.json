@@ -2845,5 +2845,38 @@
     "status": "drafted",
     "source": "developer.mozilla.org/en-US/docs/Web/API",
     "recorded_at": "2026-12-29"
+  },
+  {
+    "topic": "Why Headers.get('set-cookie') Fails and How Headers.getSetCookie() Solves It",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Headers/getSetCookie"
+    ],
+    "technical_takeaway": "While standard HTTP response headers can be safely joined with commas when calling `Headers.get()`, `Set-Cookie` headers cannot because directive values such as cookie expiration dates contain commas (e.g., `Expires=Wed, 21 Oct 2015 07:28:00 GMT`). In server JavaScript runtimes like Node.js, use `Headers.prototype.getSetCookie()` to retrieve an array of individual `Set-Cookie` strings without corruption. However, in frontend browser runtimes, `getSetCookie()` returns an empty array because `Set-Cookie` is classified by the Fetch specification as a forbidden response-header name filtered from client code.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-29"
+  },
+  {
+    "topic": "Animate <details> Collapses with transition-behavior: allow-discrete",
+    "source_urls": [
+      "https://www.builder.io/blog/animated-css-accordions"
+    ],
+    "technical_takeaway": "Closing a native <details> element triggers content-visibility: hidden (or display: none) on the ::details-content pseudo-element, which causes the browser to instantly cut off exit transitions. By setting transition-behavior: allow-discrete on the transition, the browser defers flipping discrete properties like display and content-visibility until the entire transition duration completes, enabling pure CSS collapse animations.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "builder.io/blog",
+    "recorded_at": "2026-12-29"
+  },
+  {
+    "topic": "Why v0 Builder Roles Cannot Deploy Through GitHub or the Vercel CLI",
+    "source_urls": [
+      "https://v0.dev/docs/github"
+    ],
+    "technical_takeaway": "v0 decouples web UI publishing permissions from underlying platform deployment permissions: actions executed within the v0 web app evaluate your v0 workspace role (permitting a v0 Builder to publish), but deployments triggered via GitHub repository events or the Vercel CLI strictly evaluate your Vercel team role and project permissions, blocking deployment if the committer is only a Vercel Viewer.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "v0.dev/docs",
+    "recorded_at": "2026-12-29"
   }
 ]
