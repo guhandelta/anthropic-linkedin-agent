@@ -162,6 +162,32 @@ def check_expiry_warning() -> str | None:
     return None
 
 
+# Shown on Telegram every time the token is about to expire or has expired: what to type, and why.
+RENEW_STEPS = (
+    "How to renew (about 1 minute). In Terminal on your Mac, run these one at a time:\n\n"
+    "1. cd ~/Projects/\"Anthropic LinkedIn Agent\"\n"
+    "   Goes to the agent's folder.\n\n"
+    "2. git pull\n"
+    "   Downloads the latest agent code from GitHub (safe to run any time).\n\n"
+    "3. ./.venv/bin/python scripts/renew_linkedin_token.py\n"
+    "   Opens LinkedIn in your browser: sign in and click Allow. It saves the new token on your Mac, "
+    "copies it to GitHub, and records the new expiry date (60 days) so you get the next reminder.\n\n"
+    "Then tap 🚀 Run Daily Post in Telegram."
+)
+
+
+def expiry_reminder() -> str | None:
+    """The Telegram reminder to send when the token expires within EXPIRY_WARN_DAYS, else None."""
+    if not check_expiry_warning():
+        return None
+    expires_at = int(os.getenv(EXPIRES_KEY, "0"))
+    days = max(0, int((expires_at - time.time()) // 86400))
+    when = time.strftime("%d %b %Y", time.gmtime(expires_at))
+    left = "less than a day" if days == 0 else f"{days} day{'s' if days != 1 else ''}"
+    return (f"⏰ Your LinkedIn posting token expires on {when} (in {left}). "
+            "After that, posts stop until you renew it.\n\n" + RENEW_STEPS)
+
+
 def _python_interpreter() -> str:
     venv = os.getenv("VIRTUAL_ENV")
     if venv:
@@ -327,9 +353,10 @@ def run_preflight(
 
     if status == "ok":
         print(f"✅ LinkedIn API token verified ({detail}).")
-        warn = check_expiry_warning()
-        if warn:
-            print(f"⚠️ {warn} Run `./.venv/bin/python linkedin_auth.py` soon to renew.")
+        reminder = expiry_reminder()
+        if reminder:
+            print(reminder)
+            notify_telegram(reminder)
     elif status == "network_error":
         print(f"⚠️ Could not reach LinkedIn to verify token ({detail}).")
         if _is_truthy(os.getenv("STRICT_PREFLIGHT")):
@@ -359,9 +386,8 @@ def run_preflight(
         if not refreshed:
             msg = (
                 "⛔ Preflight stopped BEFORE generating your post & infographic: "
-                f"LinkedIn API token is invalid ({detail}).\n"
-                "Fix: run `./.venv/bin/python linkedin_auth.py` on your Mac "
-                "(and update the LINKEDIN_ACCESS_TOKEN GitHub secret if using Actions)."
+                f"LinkedIn API token is invalid ({detail}). LinkedIn tokens expire every 60 days.\n\n"
+                + RENEW_STEPS
             )
             print(msg)
             notify_telegram(msg)
