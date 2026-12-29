@@ -1,0 +1,28 @@
+{
+  "id": "20261229T023320Z-2214",
+  "created": "2026-12-29T02:33:20+00:00",
+  "text": "When working with the File System API in the browser, calling handle.createWritable() can introduce a silent, devastating bug if you expect existing file contents to persist. 💡\n\nImagine you obtain a FileSystemFileHandle to an existing document or configuration file. You want to append a log line or update a specific chunk of data. You call handle.createWritable(), send your updated bytes through the stream, and close it. When you inspect the file afterward, previous contents are gone. Only newly written bytes remain. 🚀\n\nThis behavior is intentional, yet it regularly catches developers off guard. 📌\n\n1. How browsers isolate write operations\n\nUnder the hood, changes made through a FileSystemWritableFileStream are not written directly to the target file. Instead, changes won't be reflected in the file represented by the file handle until the stream has been closed.\n\nBrowsers typically implement this by writing data to an isolated swap file. Only when the writable stream is closed does the browser replace the file represented by the file handle with that swap file. This prevents partial or corrupt writes from damaging the target file if an operation is interrupted halfway through.\n\n2. The keepExistingData default trap\n\nThe createWritable method accepts an options object with a property named keepExistingData. Crucially, keepExistingData defaults to false.\n\nBecause keepExistingData defaults to false, the temporary swap file starts out empty. When your stream closes, that swap file replaces the original target file on disk. If you write ten bytes into an empty swap file, the original file is overwritten by those ten bytes upon closing. Existing file contents not explicitly rewritten are discarded.\n\nTo preserve existing data, you must explicitly opt in:\n\nconst writableStream = await handle.createWritable({\n keepExistingData: true,\n mode: \"exclusive\",\n});\n\nWhen keepExistingData is set to true, if the file exists, the existing file is first copied to the swap file before writing commences. Otherwise, the temporary file starts out empty.\n\n3. Stream locking modes and errors\n\nThe options object also controls concurrency via the mode parameter, which defaults to \"siloed\":\n\n- \"siloed\": Multiple writers can be opened simultaneously, each with its own swap file (such as across multiple tabs). The last writer opened has its data written, because data gets flushed when each writer is closed.\n- \"exclusive\": Only one writer can be opened on the handle at a time. Attempting to open subsequent writers before the first closes throws a NoModificationAllowedError.\n\nCalling createWritable() can also throw NotAllowedError if the handle does not have 'granted' readwrite permission, NotFoundError if the entry is not found, or AbortError if implementation-defined malware scans and safe-browsing checks fail.\n\nHave you encountered unexpected data loss when writing files via web streams?\n\n#JavaScript #WebAPI #WebDevelopment #Frontend",
+  "groups": [
+    "https://www.linkedin.com/groups/715247/",
+    "https://www.linkedin.com/groups/6744403/",
+    "https://www.linkedin.com/groups/3746827/",
+    "https://www.linkedin.com/groups/9078014/",
+    "https://www.linkedin.com/groups/10447580/",
+    "https://www.linkedin.com/groups/6519652/",
+    "https://www.linkedin.com/groups/4314060/",
+    "https://www.linkedin.com/groups/121615/",
+    "https://www.linkedin.com/groups/10319900/",
+    "https://www.linkedin.com/groups/13982625/",
+    "https://www.linkedin.com/groups/14270729/",
+    "https://www.linkedin.com/groups/13987522/",
+    "https://www.linkedin.com/groups/12785207/",
+    "https://www.linkedin.com/groups/10351856/",
+    "https://www.linkedin.com/groups/10356709/",
+    "https://www.linkedin.com/groups/8267511/",
+    "https://www.linkedin.com/groups/3998994/"
+  ],
+  "post_urn": "urn:li:share:7543504391421734914",
+  "run_id": "52430963916",
+  "repository": "guhandelta/anthropic-linkedin-agent",
+  "image": "group_queue/20261229T023320Z-2214.gif"
+}

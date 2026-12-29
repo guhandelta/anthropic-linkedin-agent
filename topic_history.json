@@ -2801,5 +2801,49 @@
     "status": "drafted",
     "source": "react.dev/reference",
     "recorded_at": "2026-12-26"
+  },
+  {
+    "topic": "Reset uncontrolled forms in custom Transitions with requestFormReset",
+    "source_urls": [
+      "https://react.dev/reference/react-dom/requestFormReset"
+    ],
+    "technical_takeaway": "While React 19 automatically resets uncontrolled fields when using the <form action={...}> prop, custom submission logic using onSubmit and startTransition does not trigger this reset. Calling requestFormReset(form) inside the Transition schedules uncontrolled fields to reset once the transition finishes, avoiding premature resets while preventing development warnings caused by calling it outside transitions.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-29"
+  },
+  {
+    "topic": "Why FileSystemFileHandle.createWritable() Erases Existing File Contents by Default",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle/createWritable"
+    ],
+    "technical_takeaway": "When performing partial edits, seeks, or appends using the File System API, always call handle.createWritable({ keepExistingData: true }). Browsers implement writable streams by writing to a temporary swap file that replaces the target file upon stream closure; because keepExistingData defaults to false, the swap file starts empty and any unwritten preexisting bytes are lost upon closing.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-29"
+  },
+  {
+    "topic": "Avoid JSON.parse revivers to eliminate C++/JavaScript boundary crossing in V8",
+    "source_urls": [
+      "https://nextjs.org/blog/next-16-2"
+    ],
+    "technical_takeaway": "Passing a reviver callback to JSON.parse() incurs heavy performance overhead in V8 because every key-value pair requires crossing the C++/JavaScript boundary, making even a trivial no-op reviver ~4x slower than native parsing. Replacing JSON.parse(text, reviver) with a two-step pattern—plain JSON.parse() followed by a recursive walk in pure JavaScript—eliminates boundary-crossing overhead, permits string short-circuiting, and speeds up deserialization by up to 350%.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "nextjs.org/blog",
+    "recorded_at": "2026-12-29"
+  },
+  {
+    "topic": "Why FileSystemFileHandle.createWritable() Erases Existing File Contents by Default",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle/createWritable"
+    ],
+    "technical_takeaway": "When performing partial edits, seeks, or appends using the File System API, always call handle.createWritable({ keepExistingData: true }). Browsers implement writable streams by writing to a temporary swap file that replaces the target file upon stream closure; because keepExistingData defaults to false, the swap file starts empty and any unwritten preexisting bytes are lost upon closing.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-29"
   }
 ]
