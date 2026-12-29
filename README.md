@@ -377,6 +377,13 @@ OPENAI_API_KEY="sk-proj-..."
    python linkedin_auth.py
    ```
    *Your browser will open automatically. Sign in, click **Allow**, and the access token will be saved to your `.env` file.*
+5. **Every 60 days the token expires.** LinkedIn doesn't let apps like this renew it without you signing in. Five days before it runs out, Telegram sends a reminder with these steps (the same steps appear if it has already expired):
+   ```bash
+   cd ~/Projects/"Anthropic LinkedIn Agent"            # go to the agent's folder
+   git pull                                            # get the latest agent code
+   ./.venv/bin/python scripts/renew_linkedin_token.py  # sign in, save the token, copy it to GitHub
+   ```
+   The last command also stores the new expiry date in the `LINKEDIN_TOKEN_EXPIRES_AT` GitHub variable, which is how GitHub knows when to remind you.
 
 ### Step 5: LinkedIn Groups Browser Session Setup
 

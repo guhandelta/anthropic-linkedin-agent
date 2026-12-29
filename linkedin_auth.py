@@ -104,4 +104,8 @@ if __name__ == "__main__":
     # Persist token to .env file
     set_key(str(ENV), "LINKEDIN_ACCESS_TOKEN", tok["access_token"])
     days = tok.get("expires_in", 0) // 86400
+    if tok.get("expires_in"):
+        # Lets the preflight (and GitHub, via scripts/renew_linkedin_token.py) warn before it expires
+        import time
+        set_key(str(ENV), "LINKEDIN_TOKEN_EXPIRES_AT", str(int(time.time()) + int(tok["expires_in"])))
     print(f"\n✅ Successfully saved LINKEDIN_ACCESS_TOKEN to .env (valid for approximately {days} days).")
