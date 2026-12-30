@@ -2922,5 +2922,27 @@
     "status": "drafted",
     "source": "react.dev/reference",
     "recorded_at": "2026-12-30"
+  },
+  {
+    "topic": "Why Response.clone() Can Trigger Unbounded Memory Buffering",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Response/clone"
+    ],
+    "technical_takeaway": "Because Response.clone() delegates to ReadableStream.tee(), backpressure to the producer is governed by the faster of the two consumers. If one branch is read more slowly than the other—or left unconsumed—the engine buffers all chunks internally on the slower branch without any limit, risking severe memory bloat or crashes when streaming large payloads.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-30"
+  },
+  {
+    "topic": "Revert Overrides to Lower Cascade Layers with `revert-layer`",
+    "source_urls": [
+      "https://web.dev/learn/css/inheritance"
+    ],
+    "technical_takeaway": "While the standard `revert` keyword rolls back property values so that none of your authored styles apply (falling back to user-agent styles), `revert-layer` only hides styles defined in the current cascade layer. This enables an architectural pattern where third-party styles are imported into a base layer and customized in a higher layer: you can conditionally remove an override using `revert-layer`, allowing the element to safely fall back to the library's layer styles instead of breaking into browser defaults.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-30"
   }
 ]
