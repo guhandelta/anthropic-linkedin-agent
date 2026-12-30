@@ -1098,5 +1098,20 @@
         "claim": "When set to true if the file exists, the existing file is first copied to the temporary file. Otherwise the temporary file starts out empty."
       }
     ]
+  },
+  {
+    "date": "2026-12-30T03:19:57",
+    "draft_id": "20261230-334e98e2",
+    "source_domain": "react.dev/reference",
+    "headline": "Why Mutating External Stores During Transitions Forces a Blocking Render in React",
+    "post_urn": "urn:li:share:7543878508780126208",
+    "chars": 2934,
+    "sources": [
+      {
+        "url": "https://react.dev/reference/react/useSyncExternalStore",
+        "publication_date": null,
+        "claim": "If the store is mutated during a non-blocking Transition update, React will fall back to performing that update as blocking. Specifically, for every Transition update, React will call getSnapshot a second time just before applying changes to the DOM. If it returns a different value than when it was called originally, React will restart the update from scratch, this time applying it as a blocking update, to ensure that every component on screen is reflecting the same version of the store."
+      }
+    ]
   }
 ]

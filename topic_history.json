@@ -2878,5 +2878,49 @@
     "status": "suggested",
     "source": "v0.dev/docs",
     "recorded_at": "2026-12-29"
+  },
+  {
+    "topic": "Why Passing \"!important\" to CSSStyleDeclaration.setProperty() Silently Fails",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration/setProperty"
+    ],
+    "technical_takeaway": "When updating CSS rules or inline styles via CSSStyleDeclaration.setProperty(propertyName, value, priority), the value parameter must not include \"!important\". Setting the !important flag must instead be done through the third parameter, which strictly accepts only the string \"important\" (without the leading exclamation point) or \"\"/null/undefined to clear it; supplying any other string like \"!important\" causes the method to return early without making any changes.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-30"
+  },
+  {
+    "topic": "Why Mutating External Stores During a Transition Forces a Blocking Render in React",
+    "source_urls": [
+      "https://react.dev/reference/react/useSyncExternalStore"
+    ],
+    "technical_takeaway": "During a non-blocking Transition update, React invokes getSnapshot a second time immediately before applying changes to the DOM. If an external store mutation occurred mid-transition and the returned snapshot differs from the initial pass, React discards the non-blocking progress and restarts the entire update from scratch as a blocking update to guarantee consistent state across all rendered components.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-30"
+  },
+  {
+    "topic": "Why WhatsApp Cloud API Agent Cron Jobs Fail With Error 131047",
+    "source_urls": [
+      "https://aiprofitboardroom.com/blog/hermes-agent-whatsapp/"
+    ],
+    "technical_takeaway": "When automating outbound messages via the WhatsApp Business Cloud API in agent frameworks like Hermes, scheduled cron jobs sent after 24 hours of user inactivity fail with error 131047 because Meta requires pre-approved message templates for business-initiated sessions outside the active 24-hour conversation window.",
+    "kind": "bug_fix",
+    "status": "suggested",
+    "source": "aiprofitboardroom.com/blog",
+    "recorded_at": "2026-12-30"
+  },
+  {
+    "topic": "Why Mutating External Stores During Transitions Forces a Blocking Render in React",
+    "source_urls": [
+      "https://react.dev/reference/react/useSyncExternalStore"
+    ],
+    "technical_takeaway": "During a non-blocking Transition update, React invokes getSnapshot a second time immediately before applying changes to the DOM. If an external store mutation occurred mid-transition and the returned snapshot differs from the initial pass, React discards the non-blocking progress and restarts the entire update from scratch as a blocking update to guarantee consistent state across all rendered components.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-30"
   }
 ]
