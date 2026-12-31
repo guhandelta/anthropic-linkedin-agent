@@ -2944,5 +2944,49 @@
     "status": "suggested",
     "source": "web.dev/learn",
     "recorded_at": "2026-12-30"
+  },
+  {
+    "topic": "Why Response.clone() Buffers Unread Chunks Without Backpressure Limits",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Response/clone"
+    ],
+    "technical_takeaway": "Avoid using Response.clone() to read large streaming payloads concurrently at differing speeds; because backpressure is governed entirely by the faster consumer, chunks accumulate in memory for the slower or unconsumed branch without any buffer limit.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-31"
+  },
+  {
+    "topic": "Preload Hints Do Not Boost Image Fetch Priority by Default",
+    "source_urls": [
+      "https://web.dev/learn/performance/resource-hints"
+    ],
+    "technical_takeaway": "When preloading critical visual assets such as LCP candidates, explicitly attach fetchpriority=\"high\" to the <link rel=\"preload\"> tag; preload initiates early network discovery but does not alter the resource's default priority, meaning browsers can defer the image download during their initial critical loading phase.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-31"
+  },
+  {
+    "topic": "Prevent Data Loss on Overflow with CSS Safe Alignment",
+    "source_urls": [
+      "https://tailwindcss.com/blog/tailwindcss-v4-1"
+    ],
+    "technical_takeaway": "Using the CSS safe alignment modifier (such as 'justify-content: safe center' via utilities like 'justify-center-safe') prevents inaccessible content when a container shrinks below its children's total size. Instead of centering elements and clipping content on both sides, the browser detects overflow and dynamically switches alignment to start, guaranteeing content only overflows along the scrollable axis.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "tailwindcss.com/blog",
+    "recorded_at": "2026-12-31"
+  },
+  {
+    "topic": "Why Response.clone() Buffers Unread Chunks Without Backpressure Limits",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Response/clone"
+    ],
+    "technical_takeaway": "Avoid using Response.clone() to read large streaming payloads concurrently at differing speeds; because backpressure is governed entirely by the faster consumer, chunks accumulate in memory for the slower or unconsumed branch without any buffer limit.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-31"
   }
 ]

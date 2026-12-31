@@ -1,0 +1,28 @@
+{
+  "id": "20261231T022721Z-2419",
+  "created": "2026-12-31T02:27:21+00:00",
+  "text": "Cloning a fetch response looks like a neat, frictionless way to handle dual data paths: feed one stream to an image renderer while passing another to a caching routine. But beneath Response.clone() lies a subtle memory trap when streaming large payloads at mismatched speeds.\n\n🌐 Under the hood, Response.clone() relies on ReadableStream.tee semantics, duplicating a response into an identical second instance in a separate variable. The architectural reason clone() exists is to permit multiple uses of response bodies, which are strictly one-use only.\n\nHowever, cloning introduces a critical asymmetry in stream management: backpressure.\n\nBackpressure refers to the mechanism by which the data consumer (application code reading the body) slows down the producer (such as the TCP server) so as not to load large amounts of data in memory. In a standard pipeline, the network producer pauses when the reader pauses.\n\nWith Response.clone(), backpressure signals exclusively at the rate of the faster consumer. Unread data is enqueued internally on the slower consumed body without any limit or backpressure.\n\n📦 Consider what occurs during parallel streaming:\n\n1. If consumer A processes chunks rapidly while consumer B lags behind due to heavier computation, consumer A pulls data from the TCP server without throttling.\n2. The producer sees no backpressure and transmits chunks at consumer A's rate.\n3. The runtime must preserve the entire unread stream for consumer B, enqueuing every unread chunk into an internal buffer with no ceiling.\n4. If only one cloned branch is consumed, then the entire body will be buffered in memory.\n\nThis makes clone() safe to read a response twice in sequence, but dangerous for reading very large bodies in parallel at differing consumption rates.\n\nAnother critical detail is timing: clone() throws a TypeError if the response body has already been used. The clone must be created prior to calling body-reading methods like .blob(), .json(), or touching the body stream.\n\n💻 A classic implementation looks like this:\n\nconst req = new Request(\"flowers.jpg\");\nfetch(req).then((response) => {\n const response2 = response.clone();\n\n response.blob().then((myBlob) => {\n const objectURL = URL.createObjectURL(myBlob);\n image1.src = objectURL;\n });\n\n response2.blob().then((myBlob) => {\n const objectURL = URL.createObjectURL(myBlob);\n image2.src = objectURL;\n });\n});\n\n⚙️ For standard assets and modest payloads, creating two blobs in parallel runs fine. Response.clone() is also fully available in Web Workers, where background jobs process data off the main thread. But once you scale up to multi-megabyte streams, mismatched parallel branches silently bloat memory.\n\nKeep cloned stream consumption sequential when processing large bodies, or ensure both readers drain chunks in lockstep.\n\nHave you ever run into unbounded memory growth when piping cloned fetch responses through background pipelines?\n\n#JavaScript #WebAPI #WebPerf #SoftwareEngineering",
+  "groups": [
+    "https://www.linkedin.com/groups/715247/",
+    "https://www.linkedin.com/groups/6744403/",
+    "https://www.linkedin.com/groups/3746827/",
+    "https://www.linkedin.com/groups/9078014/",
+    "https://www.linkedin.com/groups/10447580/",
+    "https://www.linkedin.com/groups/6519652/",
+    "https://www.linkedin.com/groups/4314060/",
+    "https://www.linkedin.com/groups/121615/",
+    "https://www.linkedin.com/groups/10319900/",
+    "https://www.linkedin.com/groups/13982625/",
+    "https://www.linkedin.com/groups/14270729/",
+    "https://www.linkedin.com/groups/13987522/",
+    "https://www.linkedin.com/groups/12785207/",
+    "https://www.linkedin.com/groups/10351856/",
+    "https://www.linkedin.com/groups/10356709/",
+    "https://www.linkedin.com/groups/8267511/",
+    "https://www.linkedin.com/groups/3998994/"
+  ],
+  "post_urn": "urn:li:share:7544227665034141696",
+  "run_id": "52882308799",
+  "repository": "guhandelta/anthropic-linkedin-agent",
+  "image": "group_queue/20261231T022721Z-2419.gif"
+}

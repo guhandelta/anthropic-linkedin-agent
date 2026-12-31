@@ -1113,5 +1113,20 @@
         "claim": "If the store is mutated during a non-blocking Transition update, React will fall back to performing that update as blocking. Specifically, for every Transition update, React will call getSnapshot a second time just before applying changes to the DOM. If it returns a different value than when it was called originally, React will restart the update from scratch, this time applying it as a blocking update, to ensure that every component on screen is reflecting the same version of the store."
       }
     ]
+  },
+  {
+    "date": "2026-12-31T02:27:22",
+    "draft_id": "20261231-5ac43add",
+    "source_domain": "developer.mozilla.org/en-US/docs/Web/API",
+    "headline": "Why Response.clone() Buffers Unread Chunks Without Backpressure Limits",
+    "post_urn": "urn:li:share:7544227665034141696",
+    "chars": 2981,
+    "sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Response/clone",
+        "publication_date": "2025-03-13",
+        "claim": "Like the underlying ReadableStream.tee api, the body of a cloned Response will signal backpressure at the rate of the faster consumer of the two bodies, and unread data is enqueued internally on the slower consumed body without any limit or backpressure."
+      }
+    ]
   }
 ]
