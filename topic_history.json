@@ -2988,5 +2988,38 @@
     "status": "drafted",
     "source": "developer.mozilla.org/en-US/docs/Web/API",
     "recorded_at": "2026-12-31"
+  },
+  {
+    "topic": "Why CSSStyleSheet.replaceSync() Strips @import Rules",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet/replaceSync"
+    ],
+    "technical_takeaway": "Constructable stylesheets prohibit synchronous network requests during stylesheet parsing. Any `@import` rules passed into `CSSStyleSheet.prototype.replaceSync()` are omitted from the resulting stylesheet. To incorporate external or shared style dependencies into shadow roots or documents, fetch and instantiate them as separate stylesheets to include in `adoptedStyleSheets`, or reference them directly via `<link>` tags.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-31"
+  },
+  {
+    "topic": "Detecting PWA Installation via navigator.getInstalledRelatedApps()",
+    "source_urls": [
+      "https://web.dev/learn/pwa/detection"
+    ],
+    "technical_takeaway": "To detect if a PWA is already installed on the user's device (e.g., to suppress custom in-app install banners), add an entry with platform set to 'webapp' and the URL pointing to the web app manifest inside the 'related_applications' manifest array. Calling `await navigator.getInstalledRelatedApps()` in JavaScript will return an array containing the app object if installed, or an empty array if not.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-31"
+  },
+  {
+    "topic": "Replacing Negative Margins and Gutter Padding with Native CSS gap in Flexbox Grids",
+    "source_urls": [
+      "https://blog.getbootstrap.com/2026/11/23/bootstrap-6-alpha-2/"
+    ],
+    "technical_takeaway": "Bootstrap 6 replaces the traditional grid gutter pattern—which relied on negative margins on rows and horizontal padding on columns—with native CSS gap. Gutter utility classes (.g-*, .gx-*, .gy-*) now configure row gaps directly and adjust proportional column sizing without causing container overflow or requiring nested padding resets.",
+    "kind": "upgrade",
+    "status": "suggested",
+    "source": "blog.getbootstrap.com",
+    "recorded_at": "2026-12-31"
   }
 ]
