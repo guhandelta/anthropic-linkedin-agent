@@ -1128,5 +1128,20 @@
         "claim": "Like the underlying ReadableStream.tee api, the body of a cloned Response will signal backpressure at the rate of the faster consumer of the two bodies, and unread data is enqueued internally on the slower consumed body without any limit or backpressure."
       }
     ]
+  },
+  {
+    "date": "2026-12-31T23:15:41",
+    "draft_id": "20261231-0a529a05",
+    "source_domain": "react.dev/reference",
+    "headline": "Bypass Server Rendering Cleanly with use(browser())",
+    "post_urn": "urn:li:share:7544541814385692672",
+    "chars": 2976,
+    "sources": [
+      {
+        "url": "https://react.dev/reference/react-dom/browser",
+        "publication_date": null,
+        "claim": "During server rendering, use(browser()) stops rendering the component and leaves the closest <Suspense> boundary’s fallback in its place. In the browser, use(browser()) returns undefined, so the component renders normally."
+      }
+    ]
   }
 ]

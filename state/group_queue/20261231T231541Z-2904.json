@@ -1,0 +1,28 @@
+{
+  "id": "20261231T231541Z-2904",
+  "created": "2026-12-31T23:15:41+00:00",
+  "text": "Rendering browser-only content in server-rendered React applications has historically pushed developers toward awkward workarounds. Checking typeof window !== 'undefined' often triggers hydration mismatch errors because the server-rendered HTML does not match the client's initial output. The classic alternative—waiting for a useEffect hook to flip an isMounted state flag—avoids hydration warnings but forces an expensive two-pass render cycle, leaving client UI delayed behind an extra render pass. 🌐\n\nReact introduces a clean, native approach through react-dom: calling browser inside React's use hook.\n\nHere is how use(browser()) works under the hood and how to implement it cleanly across your architecture.\n\n1. Suspense-Driven Fallback Substitution\nWhen React encounters use(browser()) during server rendering, it stops rendering that component and puts the closest Suspense boundary's fallback in its place in the HTML. In the browser, use(browser()) returns undefined synchronously. The component renders normally on the client on its initial pass without requiring mount effects or triggering hydration mismatch errors. ⚡\n\n'use client';\nimport { Suspense, use, useState } from 'react';\nimport { browser } from 'react-dom';\n\nfunction DraftEditor() {\n use(browser('Draft content is stored in localStorage.'));\n const [draft, setDraft] = useState(() => localStorage.getItem('draft') ?? '');\n return <textarea value={draft} onChange={e => setDraft(e.target.value)} />;\n}\n\nexport default function Page() {\n return (\n <Suspense fallback={<p>Loading editor...</p>}>\n <DraftEditor />\n </Suspense>\n );\n}\n\n2. Conditional Server Bailouts\nBecause use can be called conditionally and after early returns, components and custom hooks can selectively opt out of server rendering based on props or data availability. If a server-provided default exists, the component renders immediately on the server. If that data is missing, calling use(browser()) suspends the server render and lets the client handle it. 🔍\n\n3. Telemetry and Error Isolation\nServer renderers such as renderToPipeableStream provide an onBrowserBailout callback. When React leaves a Suspense fallback for the browser, it does not trigger onError on the server or onRecoverableError during hydration. Instead, it reports the bailout with an errorInfo stack. Passing a string or factory function like () => new Error(...) to browser(reason) attaches the cause to the reported error without serializing it into client HTML. 🛠️\n\nKey Caveats and Tradeoffs\n- Suspense is mandatory: use(browser()) must be wrapped inside a Suspense boundary during server rendering. Without one, the server render fails completely.\n- Client Components only: You cannot invoke it inside a Server Component.\n- Do not throw: Calling browser() alone has no effect; pass its return value directly into use().\n\nHave you transitioned your client-only components to use(browser()) yet?\n\n#ReactJS #WebDevelopment #FrontendEngineering #FullStackDev",
+  "groups": [
+    "https://www.linkedin.com/groups/715247/",
+    "https://www.linkedin.com/groups/6744403/",
+    "https://www.linkedin.com/groups/3746827/",
+    "https://www.linkedin.com/groups/9078014/",
+    "https://www.linkedin.com/groups/10447580/",
+    "https://www.linkedin.com/groups/6519652/",
+    "https://www.linkedin.com/groups/4314060/",
+    "https://www.linkedin.com/groups/121615/",
+    "https://www.linkedin.com/groups/10319900/",
+    "https://www.linkedin.com/groups/13982625/",
+    "https://www.linkedin.com/groups/14270729/",
+    "https://www.linkedin.com/groups/13987522/",
+    "https://www.linkedin.com/groups/12785207/",
+    "https://www.linkedin.com/groups/10351856/",
+    "https://www.linkedin.com/groups/10356709/",
+    "https://www.linkedin.com/groups/8267511/",
+    "https://www.linkedin.com/groups/3998994/"
+  ],
+  "post_urn": "urn:li:share:7544541814385692672",
+  "run_id": "53048221158",
+  "repository": "guhandelta/anthropic-linkedin-agent",
+  "image": "group_queue/20261231T231541Z-2904.gif"
+}

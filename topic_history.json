@@ -3021,5 +3021,49 @@
     "status": "suggested",
     "source": "blog.getbootstrap.com",
     "recorded_at": "2026-12-31"
+  },
+  {
+    "topic": "Preventing IDBTransaction Aborts by Calling preventDefault() on Request Errors",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction"
+    ],
+    "technical_takeaway": "When an operation inside an IndexedDB transaction fails (e.g., an add() call violating a unique key constraint), the error event bubbles up from the IDBRequest to the IDBTransaction and triggers an automatic transaction abort. To handle an expected error and keep the transaction open for subsequent requests, call event.preventDefault() inside the request's onerror event listener to stop the bubbling abort behavior.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2026-12-31"
+  },
+  {
+    "topic": "Bypass Server Rendering Cleanly with use(browser())",
+    "source_urls": [
+      "https://react.dev/reference/react-dom/browser"
+    ],
+    "technical_takeaway": "Passing browser() from react-dom to React's use() hook marks a Client Component as browser-only. During server-side rendering, it suspends execution and renders the nearest <Suspense> boundary's fallback into the initial HTML. In the browser, use(browser()) returns undefined synchronously, enabling immediate client rendering without hydration mismatch warnings or the two-pass rendering overhead of useEffect-based mount flags.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-31"
+  },
+  {
+    "topic": "Why <link rel=\"preload\" as=\"image\"> Requires fetchpriority=\"high\" for Critical Images",
+    "source_urls": [
+      "https://web.dev/learn/performance/resource-hints"
+    ],
+    "technical_takeaway": "Browsers load assets in two distinct phases: phase one is restricted to critical resources and only completes after all parser-blocking scripts download and execute, while low-priority requests are deferred. Because images default to low priority, adding <link rel=\"preload\" as=\"image\"> discovers the file early but still fetches it at low priority, meaning the browser may delay downloading it until blocking scripts finish. To ensure a critical above-the-fold or LCP image downloads immediately during the initial loading phase, you must explicitly set fetchpriority=\"high\" on the preload link.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2026-12-31"
+  },
+  {
+    "topic": "Bypass Server Rendering Cleanly with use(browser())",
+    "source_urls": [
+      "https://react.dev/reference/react-dom/browser"
+    ],
+    "technical_takeaway": "Passing browser() from react-dom to React's use() hook marks a Client Component as browser-only. During server-side rendering, it suspends execution and renders the nearest <Suspense> boundary's fallback into the initial HTML. In the browser, use(browser()) returns undefined synchronously, enabling immediate client rendering without hydration mismatch warnings or the two-pass rendering overhead of useEffect-based mount flags.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "react.dev/reference",
+    "recorded_at": "2026-12-31"
   }
 ]
