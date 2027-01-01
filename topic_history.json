@@ -3065,5 +3065,38 @@
     "status": "drafted",
     "source": "react.dev/reference",
     "recorded_at": "2026-12-31"
+  },
+  {
+    "topic": "Why Preloaded Images Fetch at Low Priority Without fetchpriority=\"high\"",
+    "source_urls": [
+      "https://web.dev/learn/performance/resource-hints"
+    ],
+    "technical_takeaway": "While `<link rel=\"preload\">` prompts the browser to initiate a network request before the DOM parser reaches the element, the assigned network priority defaults to the baseline for that resource type (`as=\"image\"` defaults to `Low`). Modern browsers process resources in two phases, reserving phase one for critical resources and delaying low-priority requests until all render-blocking scripts finish downloading and executing. To prevent an LCP image from stalling behind blocking assets during this initial phase, developers must explicitly add `fetchpriority=\"high\"` to the preload directive.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2027-01-01"
+  },
+  {
+    "topic": "Why BroadcastChannel Instances Leak Memory Without Explicit close() Calls",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel/close"
+    ],
+    "technical_takeaway": "Always call `BroadcastChannel.close()` during component unmount or teardown lifecycles. Because the browser maintains an internal subscription registry to route incoming cross-context messages to open channel objects, abandoning a channel instance without closing it keeps it referenced internally, causing a memory leak.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2027-01-01"
+  },
+  {
+    "topic": "Animate HTML Details Accordions Without JavaScript Using transition-behavior: allow-discrete and interpolate-size",
+    "source_urls": [
+      "https://www.builder.io/blog/animated-css-accordions"
+    ],
+    "technical_takeaway": "To animate the expansion and collapse of native <details> elements without JavaScript or wrapper hacks, style the ::details-content pseudo-element and transition both height and content-visibility. Adding transition-behavior: allow-discrete prevents the browser from instantly hiding contents during close transitions, while interpolate-size: allow-keywords on :root enables smooth mathematical interpolation between 0 and intrinsic size keywords like height: auto.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "builder.io/guides",
+    "recorded_at": "2027-01-01"
   }
 ]
