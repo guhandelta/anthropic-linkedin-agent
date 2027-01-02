@@ -1,0 +1,28 @@
+{
+  "id": "20270102T030424Z-2189",
+  "created": "2027-01-02T03:04:24+00:00",
+  "text": "We often optimize images for the Largest Contentful Paint metric, but video resources consume significant bandwidth if care is not taken. A common markup mistake when setting up HTML video elements breaks the delivery of highly compressed modern streams, forcing users to download larger files unnecessarily. 🎥\n\nTo fix this, we must understand the difference between containers and codecs. The file you recognize on your operating system, like an mp4 or webm file, is a container. A container holds one or more streams, such as a video and audio stream. You compress each stream using a codec. For example, a webm container holds a video stream compressed using VP9 and an audio stream compressed using Vorbis. Understanding this helps compress media files using less bandwidth, lowering page load times.\n\nSpecifying multiple formats works as a fallback for browsers lacking support for modern formats. The WebM version uses the newer AV1 codec, or the earlier VP9 codec. AV1 compresses extremely well but is not yet as widely supported. VP9 is better supported than AV1 but does not compress as well. Because all modern browsers support the H.264 codec, MP4 is often used as the fallback for legacy browsers. 🛠️\n\nHere is the priority trap. Similar to the HTML picture element, the order you list the source child elements in the video element dictates priority. If you specify an MP4 source first, the browser selects that format regardless of support for more efficient formats. The browser evaluates elements in document order and selects the first supported format. It stops at MP4 because it supports H.264, ignoring optimized AV1 or VP9 streams below it.\n\nAnti-pattern:\n<video>\n <source src=\"video.mp4\" type=\"video/mp4\">\n <source src=\"video.webm\" type=\"video/webm\">\n</video>\n\nCorrect pattern:\n<video>\n <source src=\"video.webm\" type=\"video/webm\">\n <source src=\"video.mp4\" type=\"video/mp4\">\n</video>\n\nBeyond element order, remove the audio track when using a video element to replace an animated GIF. Running ffmpeg with the -an flag removes all audio streams from the output file. This optimization reduces the size of the video file, even if the audio stream already present in the source video file is silent. 🚀\n\nFor user-initiated playback, setting preload=\"none\" informs the browser that none of the video contents should be preloaded. This prevents unnecessary data waste before the user interacts with the media component. Remember the preload attribute is a hint, and the browser may opt not to obey it.\n\nTechnical takeaway: Arrange child source elements in descending efficiency. Place your WebM container with an AV1 or VP9 stream first, followed by your MP4 container with H.264. Providing AV1 first ensures modern browsers get maximum compression benefits while legacy browsers gracefully fall back to the MP4 file. 💡\n\nHow does your team handle fallback strategies for media heavy applications?\n\n#WebPerformance #Frontend #WebDevelopment #Coding",
+  "groups": [
+    "https://www.linkedin.com/groups/715247/",
+    "https://www.linkedin.com/groups/6744403/",
+    "https://www.linkedin.com/groups/3746827/",
+    "https://www.linkedin.com/groups/9078014/",
+    "https://www.linkedin.com/groups/10447580/",
+    "https://www.linkedin.com/groups/6519652/",
+    "https://www.linkedin.com/groups/4314060/",
+    "https://www.linkedin.com/groups/121615/",
+    "https://www.linkedin.com/groups/10319900/",
+    "https://www.linkedin.com/groups/13982625/",
+    "https://www.linkedin.com/groups/14270729/",
+    "https://www.linkedin.com/groups/13987522/",
+    "https://www.linkedin.com/groups/12785207/",
+    "https://www.linkedin.com/groups/10351856/",
+    "https://www.linkedin.com/groups/10356709/",
+    "https://www.linkedin.com/groups/8267511/",
+    "https://www.linkedin.com/groups/3998994/"
+  ],
+  "post_urn": "urn:li:share:7544961761196789760",
+  "run_id": "53234520818",
+  "repository": "guhandelta/anthropic-linkedin-agent",
+  "image": "group_queue/20270102T030424Z-2189.gif"
+}

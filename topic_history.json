@@ -3098,5 +3098,38 @@
     "status": "suggested",
     "source": "builder.io/guides",
     "recorded_at": "2027-01-01"
+  },
+  {
+    "topic": "Why Placing MP4 First in HTML <video> Breaks Codec Negotiation",
+    "source_urls": [
+      "https://web.dev/learn/performance/video-performance"
+    ],
+    "technical_takeaway": "When supplying multiple video formats inside a <video> element, arrange child <source> elements in order of descending efficiency (for example, WebM with AV1 or VP9 first, followed by MP4 with H.264). Because all modern browsers support H.264 MP4, listing an MP4 <source> first forces browsers to immediately accept it, completely bypassing more efficient formats defined later.",
+    "kind": "evergreen",
+    "status": "suggested",
+    "source": "web.dev/learn",
+    "recorded_at": "2027-01-02"
+  },
+  {
+    "topic": "Why dialog.close() Bypasses Unsaved Change Guards and How dialog.requestClose() Fixes It",
+    "source_urls": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/requestClose"
+    ],
+    "technical_takeaway": "Invoking `dialog.close()` immediately shuts an HTML `<dialog>` and only emits the `close` event, completely bypassing any unsaved-changes confirmation hooked to the `cancel` event. Switching UI dismiss buttons and custom backdrops to `dialog.requestClose()` routes the action through the dialog's close watcher pipeline, firing a cancelable `cancel` event first where `event.preventDefault()` can stop closure before `close` is fired.",
+    "kind": "upgrade",
+    "status": "suggested",
+    "source": "developer.mozilla.org/en-US/docs/Web/API",
+    "recorded_at": "2027-01-02"
+  },
+  {
+    "topic": "Why Placing MP4 First in HTML <video> Breaks Codec Negotiation",
+    "source_urls": [
+      "https://web.dev/learn/performance/video-performance"
+    ],
+    "technical_takeaway": "When supplying multiple video formats inside a <video> element, arrange child <source> elements in order of descending efficiency (for example, WebM with AV1 or VP9 first, followed by MP4 with H.264). Because all modern browsers support H.264 MP4, listing an MP4 <source> first forces browsers to immediately accept it, completely bypassing more efficient formats defined later.",
+    "kind": "evergreen",
+    "status": "drafted",
+    "source": "web.dev/learn",
+    "recorded_at": "2027-01-02"
   }
 ]

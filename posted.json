@@ -1143,5 +1143,20 @@
         "claim": "During server rendering, use(browser()) stops rendering the component and leaves the closest <Suspense> boundary’s fallback in its place. In the browser, use(browser()) returns undefined, so the component renders normally."
       }
     ]
+  },
+  {
+    "date": "2027-01-02T03:04:25",
+    "draft_id": "20270102-c704cbc2",
+    "source_domain": "web.dev/learn",
+    "headline": "Why Placing MP4 First in HTML <video> Breaks Codec Negotiation",
+    "post_urn": "urn:li:share:7544961761196789760",
+    "chars": 2961,
+    "sources": [
+      {
+        "url": "https://web.dev/learn/performance/video-performance",
+        "publication_date": "2026-04-02",
+        "claim": "Similar to the <picture> element, the order in which you list the <source> child elements in the <video> element dictates the priority to the browser. If you specify an MP4 source first, then the browser selects that format regardless of its support for more efficient formats that may be specified.; The -an flag removes all audio streams from the output file. This is an important optimization if the use case for your video doesn't require audio—for example, where videos are used to replace animated GIFs—as removing the audio stream reduces the size of the video file, even if the audio stream already present in the source video file is silent."
+      }
+    ]
   }
 ]
